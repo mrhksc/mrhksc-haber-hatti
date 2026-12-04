@@ -1,0 +1,61 @@
+name: Haber hattı
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "Çalışma modu"
+        type: choice
+        default: normal
+        options:
+          - normal
+          - deneme
+          - kaynak-testi
+
+permissions:
+  contents: write
+
+concurrency:
+  group: haber-hatti
+  cancel-in-progress: false
+
+jobs:
+  calistir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Kütüphaneleri kur
+        run: pip install -r requirements.txt
+
+      - name: Haber hattını çalıştır
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          MOD="${{ github.event.inputs.mod || 'normal' }}"
+          if [ "$MOD" = "deneme" ]; then
+            python haber_hatti.py --deneme
+          elif [ "$MOD" = "kaynak-testi" ]; then
+            python haber_hatti.py --kaynak-testi
+          else
+            python haber_hatti.py
+          fi
+
+      - name: Görülen haber kaydını sakla
+        if: always()
+        run: |
+          git config user.name "haber-hatti"
+          git config user.email "haber-hatti@users.noreply.github.com"
+          git add data/gorulen.json
+          git diff --cached --quiet || (git commit -m "Görülen haberler güncellendi" && git pull --rebase && git push)
