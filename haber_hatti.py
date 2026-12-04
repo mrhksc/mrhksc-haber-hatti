@@ -72,6 +72,8 @@ def durum_kaydet(durum):
     durum["yayinlanan_basliklar"] = [
         b for b in durum["yayinlanan_basliklar"] if simdi - b["zaman"] < 3 * 86400
     ][-80:]
+    hatalar = [(k, v) for k, v in durum.get("hatalar", {}).items() if k not in durum["linkler"]]
+    durum["hatalar"] = dict(hatalar[-200:])
     DURUM_DOSYASI.parent.mkdir(parents=True, exist_ok=True)
     DURUM_DOSYASI.write_text(
         json.dumps(durum, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8"
@@ -254,28 +256,32 @@ YAZIM KURALLARI
 - Tarihleri Türkçe yaz (ör. "15 Mart").
 
 ÇIKTI
-Sadece aşağıdaki biçimde tek bir JSON nesnesi döndür, başka hiçbir şey yazma:
-{{
-  "oyun_haberi": true veya false,
-  "tekrar": true veya false,
-  "onem": 1-5 arası sayı,
-  "neden": "kararının tek cümlelik gerekçesi",
-  "kategori": "{'" | "'.join(ayarlar.KATEGORILER)}" seçeneklerinden biri,
-  "etiketler": ["en fazla 4 etiket: oyun adı, seri, şirket gibi"],
-  "baslik": "Türkçe başlık",
-  "ozet": "Türkçe kısa özet",
-  "paragraflar": ["paragraf 1", "paragraf 2"]
-}}
+Sonucu her zaman haber_karari aracıyla döndür.
 Haber reddedilecekse (oyun_haberi false veya tekrar true) baslik, ozet ve paragraflar boş bırakılabilir."""
 
 
-def json_cikar(metin):
-    metin = metin.strip()
-    metin = re.sub(r"^```(?:json)?\s*|\s*```$", "", metin)
-    bas, son = metin.find("{"), metin.rfind("}")
-    if bas == -1 or son == -1:
-        raise ValueError("Yanıtta JSON bulunamadı")
-    return json.loads(metin[bas:son + 1])
+def karar_araci():
+    """Claude'un cevabı serbest metin yerine bu forma doldurması, bozuk JSON sorununu ortadan kaldırır."""
+    return {
+        "name": "haber_karari",
+        "description": "Haber hakkındaki kararı ve Türkçe haber metnini kaydeder.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "oyun_haberi": {"type": "boolean", "description": "Video oyunu dünyasıyla ilgili mi"},
+                "tekrar": {"type": "boolean", "description": "Son yayınlanan başlıklardan biriyle aynı olay mı"},
+                "onem": {"type": "integer", "minimum": 1, "maximum": 5},
+                "neden": {"type": "string", "description": "Kararın tek cümlelik gerekçesi"},
+                "kategori": {"type": "string", "enum": list(ayarlar.KATEGORILER)},
+                "etiketler": {"type": "array", "items": {"type": "string"}, "maxItems": 4},
+                "baslik": {"type": "string", "description": "Türkçe başlık, en fazla 90 karakter"},
+                "ozet": {"type": "string", "description": "1-2 cümlelik Türkçe özet, en fazla 220 karakter"},
+                "paragraflar": {"type": "array", "items": {"type": "string"}, "description": "2-4 kısa Türkçe paragraf"},
+            },
+            "required": ["oyun_haberi", "tekrar", "onem", "neden", "kategori",
+                         "etiketler", "baslik", "ozet", "paragraflar"],
+        },
+    }
 
 
 def claude_degerlendir(istemci, haber, govde, son_basliklar):
@@ -287,12 +293,18 @@ def claude_degerlendir(istemci, haber, govde, son_basliklar):
     )
     yanit = istemci.messages.create(
         model=ayarlar.MODEL,
-        max_tokens=1500,
+        max_tokens=3000,
         system=sistem_metni(son_basliklar),
+        tools=[karar_araci()],
+        tool_choice={"type": "tool", "name": "haber_karari"},
         messages=[{"role": "user", "content": kullanici}],
     )
-    metin = "".join(b.text for b in yanit.content if getattr(b, "type", "") == "text")
-    sonuc = json_cikar(metin)
+    sonuc = next((b.input for b in yanit.content if getattr(b, "type", "") == "tool_use"), None)
+    if not isinstance(sonuc, dict):
+        raise ValueError(f"Yapay zeka formu doldurmadı (durma nedeni: {yanit.stop_reason})")
+    if yanit.stop_reason == "max_tokens":
+        raise ValueError("Yanıt uzunluk sınırında kesildi")
+    sonuc = dict(sonuc)
     if sonuc.get("kategori") not in ayarlar.KATEGORILER:
         sonuc["kategori"] = "Sektör"
     sonuc["etiketler"] = [str(e).strip() for e in (sonuc.get("etiketler") or []) if str(e).strip()][:4]
@@ -442,7 +454,15 @@ def calistir(deneme=False):
         try:
             sonuc = claude_degerlendir(istemci, h, makale_metni(h["link"]), son_basliklar)
         except Exception as e:
-            log(f"  ! Yapay zeka hatası ({type(e).__name__}), sonraki çalışmada tekrar denenecek: {h['baslik'][:70]}")
+            hatalar = durum.setdefault("hatalar", {})
+            hatalar[h["anahtar"]] = hatalar.get(h["anahtar"], 0) + 1
+            if hatalar[h["anahtar"]] >= 2:
+                durum["linkler"][h["anahtar"]] = time.time()  # iki kez başarısız oldu, bir daha deneme
+                hatalar.pop(h["anahtar"], None)
+                sonraki = "atlandı"
+            else:
+                sonraki = "sonraki çalışmada tekrar denenecek"
+            log(f"  ! Yapay zeka hatası, {sonraki}: {h['baslik'][:60]}  ({type(e).__name__}: {str(e)[:120]})")
             continue
 
         durum["linkler"][h["anahtar"]] = time.time()
