@@ -1,4 +1,50 @@
 {
- "linkler": {},
- "yayinlanan_basliklar": []
+ "hatalar": {},
+ "linkler": {
+  "0087fdaa8f4ee481": 1796392904.964494,
+  "07ed0cc26c501762": 1796392873.8473902,
+  "2c6e7b97422f5c59": 1796392945.8325455,
+  "4476b2796e1bb835": 1796392873.8473902,
+  "45b0687427e9141b": 1796392879.7185283,
+  "4f4b1f3708d2949a": 1796392962.305131,
+  "51c80b988d7521df": 1796392873.8473902,
+  "630b5b44087a285b": 1796392873.8473902,
+  "7d3ed8c9e156882f": 1796392873.8473902,
+  "8d79b2f0b243cfb0": 1796392873.8473902,
+  "a5bf9f2710d88479": 1796392873.8473902,
+  "a8c7764e39f7b6be": 1796392873.8473902,
+  "b8e396ef4dc49381": 1796392925.8452861,
+  "cfc0089233c844ce": 1796392873.8473902,
+  "e3e2d15c32e9adb4": 1796392873.8473902,
+  "e4891d615913b424": 1796392977.7325592,
+  "e515d5ace7151de7": 1796392940.8964825,
+  "fd1df187a034ef60": 1796392885.8761957,
+  "fef766896bf33ed5": 1796392873.8473902
+ },
+ "yayinlanan_basliklar": [
+  {
+   "baslik": "Larian: Divinity, seçim sayısıyla Baldur's Gate 3'ü \"doğrusal\" gösteriyor",
+   "zaman": 1796392899.46073
+  },
+  {
+   "baslik": "Marvel's Iron Man PS5 için fiziksel diskle de çıkacak",
+   "zaman": 1796392914.749957
+  },
+  {
+   "baslik": "Guilty Gear Strive'a basitleştirilmiş \"Nexus Controls\" kontrol şeması geliyor",
+   "zaman": 1796392939.2767031
+  },
+  {
+   "baslik": "PC Gaming Show'da altı Xbox Game Pass oyunu için yeni fragman geldi",
+   "zaman": 1796392956.875986
+  },
+  {
+   "baslik": "Activision, Halo'nun yeni oyunu için Methodical Games'i satın aldı",
+   "zaman": 1796392972.860088
+  },
+  {
+   "baslik": "Thief Remastered çıktı, hayran yapımı The Black Parade modu güncellendi",
+   "zaman": 1796392991.3006077
+  }
+ ]
 }
