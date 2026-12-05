@@ -2,6 +2,7 @@ name: Haber hattı
 
 on:
   schedule:
+    # Her 30 dakikada bir (GitHub yoğunken birkaç dakika gecikebilir)
     - cron: "7,37 * * * *"
   workflow_dispatch:
     inputs:
@@ -13,6 +14,7 @@ on:
           - normal
           - deneme
           - kaynak-testi
+          - gorsel-tamamla
 
 permissions:
   contents: write
@@ -26,9 +28,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -48,6 +50,8 @@ jobs:
             python haber_hatti.py --deneme
           elif [ "$MOD" = "kaynak-testi" ]; then
             python haber_hatti.py --kaynak-testi
+          elif [ "$MOD" = "gorsel-tamamla" ]; then
+            python haber_hatti.py --gorsel-tamamla
           else
             python haber_hatti.py
           fi
