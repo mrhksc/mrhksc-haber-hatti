@@ -25,6 +25,14 @@ EN_ESKI_SAAT = 24
 MIN_ONEM = 3
 
 # ---------------------------------------------------------------
+# HABER GÖRSELİ
+#   "kapak"  = her habere kendi ürettiğimiz kapak çizilir (telif riski yok, önerilen)
+#   "kaynak" = kaynak sitenin görseli kullanılır (telif riski var)
+#   "yok"    = haberler görselsiz gider
+# ---------------------------------------------------------------
+GORSEL = "kapak"
+
+# ---------------------------------------------------------------
 # KAPSAM - hangi haber türleri girsin?
 # ---------------------------------------------------------------
 KAPSAM = {
@@ -66,12 +74,44 @@ KATEGORILER = [
     "PlayStation",
     "Xbox",
     "Nintendo",
+    "Çoklu Platform",
     "Mobil",
     "Esports",
     "Indie",
     "Donanım",
     "Sektör",
 ]
+
+# ---------------------------------------------------------------
+# RENKLER - kapaklarda ve sitedeki kategori rozetlerinde kullanılır
+#   Renk kodunu değiştirmen yeterli (ör. "#2F6FED").
+#   Not: temadaki functions.php içinde aynı liste var; değiştirirsen ikisini birlikte değiştir.
+# ---------------------------------------------------------------
+KATEGORI_RENKLERI = {
+    "PlayStation":    "#2F6FED",  # mavi
+    "Xbox":           "#2DB24C",  # yeşil
+    "Nintendo":       "#E63946",  # kırmızı
+    "PC":             "#F5A524",  # kehribar
+    "Çoklu Platform": "#ECE8DE",  # kırık beyaz: tek bir platforma ait olmayan oyun haberleri
+    "Mobil":          "#9B5CF0",  # mor
+    "Esports":        "#E2398A",  # fuşya
+    "Indie":          "#17B3A0",  # turkuaz
+    "Donanım":        "#8A9AB5",  # çelik gri
+    "Sektör":         "#C9A15C",  # kum altını: şirketler, satış, satın alma
+}
+
+# Haber türleri: kapakta ve sitede kategori rozetinin yanında, çerçeveli küçük etiket olarak görünür.
+# Renkleri bilerek açık ve pastel: platform rengiyle yarışmasınlar.
+HABER_TURLERI = {
+    "Haber":        "#B5B1A7",  # genel
+    "Duyuru":       "#6FD6FF",  # yeni oyun, ürün ya da özellik
+    "Çıkış Tarihi": "#FFC857",
+    "Güncelleme":   "#B9E769",  # yama, sezon, içerik ekleme
+    "Fragman":      "#FF8FB1",
+    "İnceleme":     "#C8B6FF",
+    "Etkinlik":     "#7EE0C3",  # State of Play, Nintendo Direct, fuarlar
+    "Söylenti":     "#FF9F5A",  # doğrulanmamış; etiketi kesik çizgili çizilir
+}
 
 # ---------------------------------------------------------------
 # YAPAY ZEKA

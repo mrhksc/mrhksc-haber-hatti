@@ -29,6 +29,7 @@ import re
 import sys
 import time
 from pathlib import Path
+from urllib.parse import urljoin
 
 import feedparser
 import requests
@@ -136,8 +137,31 @@ def kaynak_cek(kaynak):
             "link": link,
             "ozet": html_temizle(g.get("summary", ""))[:1200],
             "zaman": zaman,
+            "rss_gorsel": rss_gorseli(g),
         })
     return haberler
+
+
+def rss_gorseli(g):
+    """RSS kaydındaki görsel adresi (media:content, media:thumbnail, enclosure ya da özetteki ilk <img>)."""
+    adaylar = []
+    for m in g.get("media_content") or []:
+        if m.get("url") and (m.get("medium") in (None, "image") or "image" in (m.get("type") or "")):
+            adaylar.append((int(m.get("width") or 0), m["url"]))
+    for e in g.get("enclosures") or []:
+        if e.get("href") and "image" in (e.get("type") or ""):
+            adaylar.append((0, e["href"]))
+    for m in g.get("media_thumbnail") or []:
+        if m.get("url"):
+            adaylar.append((int(m.get("width") or 0) - 1, m["url"]))
+    if adaylar:
+        return max(adaylar, key=lambda a: a[0])[1]
+    ozet = g.get("summary") or ""
+    if "<img" in ozet:
+        img = BeautifulSoup(ozet, "html.parser").find("img")
+        if img and img.get("src", "").startswith("http"):
+            return img["src"]
+    return ""
 
 
 def tum_kaynaklar():
@@ -202,20 +226,67 @@ def kaynaklari_karistir(haberler):
 # 4-5. Makale metni + Claude
 # ------------------------------------------------------------------
 
-def makale_metni(link):
-    """Haber sayfasından paragraf metnini alır. Alamazsa boş döner (RSS özeti kullanılır)."""
+def sayfa_gorseli(soup, link):
+    """Haber sayfasının paylaşım görseli (og:image / twitter:image). Siteler bunu haberin ana görseli olarak verir."""
+    for nitelik, ad in (("property", "og:image"), ("name", "og:image"), ("property", "og:image:url"),
+                        ("name", "twitter:image"), ("property", "twitter:image"), ("name", "twitter:image:src")):
+        etiket = soup.find("meta", attrs={nitelik: ad})
+        adres = (etiket.get("content") or "").strip() if etiket else ""
+        if adres:
+            return urljoin(link, adres)
+    return ""
+
+
+def makale_oku(link):
+    """Haber sayfasından paragraf metnini ve ana görselin adresini alır. Alamazsa boş döner."""
     try:
         y = requests.get(link, headers={"User-Agent": TARAYICI}, timeout=ZAMAN_ASIMI)
         y.raise_for_status()
         soup = BeautifulSoup(y.text, "html.parser")
+        gorsel = sayfa_gorseli(soup, link)
         for etiket in soup(["script", "style", "nav", "header", "footer", "aside", "form", "figure"]):
             etiket.decompose()
         govde = soup.find("article") or soup.find("main") or soup.body or soup
         paragraflar = [p.get_text(" ", strip=True) for p in govde.find_all("p")]
         paragraflar = [p for p in paragraflar if len(p) > 60]
-        return re.sub(r"\s+", " ", "\n".join(paragraflar))[:6000]
+        return re.sub(r"\s+", " ", "\n".join(paragraflar))[:6000], gorsel
     except Exception:
-        return ""
+        return "", ""
+
+
+GORSEL_TURLERI = {"image/jpeg": "jpg", "image/jpg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif"}
+EN_KUCUK_GORSEL = 15 * 1024        # bundan küçükse logo/simge sayılır
+EN_BUYUK_GORSEL = 12 * 1024 * 1024
+
+
+def gorsel_indir(adres, haber_linki):
+    """Görseli indirir; (bayt, içerik türü, uzantı) döner. Uygun değilse ValueError verir."""
+    y = requests.get(adres, headers={"User-Agent": TARAYICI, "Referer": haber_linki},
+                     timeout=ZAMAN_ASIMI, stream=True)
+    y.raise_for_status()
+    tur = (y.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+    veri = b""
+    for parca in y.iter_content(65536):
+        veri += parca
+        if len(veri) > EN_BUYUK_GORSEL:
+            raise ValueError("görsel çok büyük")
+    if tur not in GORSEL_TURLERI:
+        # Bazı sunucular türü yanlış bildirir; dosyanın ilk baytlarından anla
+        imzalar = {b"\xff\xd8\xff": "image/jpeg", b"\x89PNG": "image/png", b"GIF8": "image/gif"}
+        tur = next((t for imza, t in imzalar.items() if veri.startswith(imza)), "")
+        if not tur and veri[:4] == b"RIFF" and veri[8:12] == b"WEBP":
+            tur = "image/webp"
+    if tur not in GORSEL_TURLERI:
+        raise ValueError(f"desteklenmeyen görsel türü ({tur or 'bilinmiyor'})")
+    if len(veri) < EN_KUCUK_GORSEL:
+        raise ValueError("görsel çok küçük")
+    return veri, tur, GORSEL_TURLERI[tur]
+
+
+def dosya_adi(baslik, uzanti):
+    tablo = str.maketrans("çğıöşüÇĞİÖŞÜâîû", "cgiosuCGIOSUaiu")
+    ad = re.sub(r"[^a-z0-9]+", "-", baslik.translate(tablo).lower()).strip("-")[:60].rstrip("-")
+    return f"{ad or 'haber'}.{uzanti}"
 
 
 def sistem_metni(son_basliklar):
@@ -241,6 +312,32 @@ KARAR KURALLARI
   Söylenti ve doğrulanmamış iddialar en fazla 3 alır.
 - Aşağıdaki listede AYNI OLAYI anlatan bir başlık varsa "tekrar": true yap.
 
+KATEGORİ KURALLARI (tek bir kategori seç)
+- PlayStation / Xbox / Nintendo: haber o platforma özelse ya da platformun kendisiyle ilgiliyse
+  (o platforma özel oyun, konsol donanımı, PS Plus / Game Pass / Switch Online, platformun mağazası,
+  sistem güncellemesi, State of Play / Xbox Showcase / Nintendo Direct gibi platform etkinlikleri).
+- PC: sadece PC ile ilgiliyse (Steam, PC sürümü, mod, PC sistem gereksinimleri, PC'ye özel oyun).
+- Çoklu Platform: birden çok platformda çıkan bir oyunun haberi ve haber tek bir platforma özel değilse.
+- Mobil: iOS / Android oyunları. Esports: turnuvalar, takımlar, rekabetçi sahne.
+- Indie: bağımsız stüdyoların oyunları (platformdan bağımsız olarak).
+- Donanım: platforma özel olmayan donanım ve ekipman (ekran kartı, işlemci, kulaklık, monitör).
+- Sektör: şirketler, satın almalar, işten çıkarmalar, satış ve finans rakamları, yönetim değişiklikleri.
+
+HABER TÜRÜ (tek bir tür seç)
+- Duyuru: yeni oyun, ürün ya da özellik ilk kez açıklandı.
+- Çıkış Tarihi: çıkış tarihi açıklandı ya da değişti.
+- Güncelleme: yama, sezon, yeni içerik, mevcut oyuna eklenen şeyler.
+- Fragman: haberin merkezinde yeni bir fragman ya da oynanış videosu var.
+- İnceleme: oyun incelemesi. Etkinlik: canlı yayın, sunum ya da fuar haberi.
+- Söylenti: sızıntı, iddia, doğrulanmamış bilgi.
+- Haber: yukarıdakilerin hiçbirine uymuyorsa.
+
+OYUN ADI
+- "oyun_adi": haberin konusu olan oyunun kısa ve resmi adı (ör. "Final Fantasy XIV", "Grand Theft Auto VI").
+  Alt başlık çok uzunsa kısalt (ör. "Power Rangers: Battle for the Grid" kalabilir, ama 40 karakteri geçmesin).
+- Haber tek bir oyunla ilgili değilse konunun kısa adını yaz (ör. "Xbox Game Pass", "PlayStation 5", "Steam",
+  "Activision"). Bu ad haberin kapak görselinde büyük harflerle görünecek.
+
 SON YAYINLANAN BAŞLIKLAR
 {basliklar}
 
@@ -260,6 +357,22 @@ Sonucu her zaman haber_karari aracıyla döndür.
 Haber reddedilecekse (oyun_haberi false veya tekrar true) baslik, ozet ve paragraflar boş bırakılabilir."""
 
 
+def haber_turleri():
+    return getattr(ayarlar, "HABER_TURLERI", None) or {"Haber": "#B5B1A7"}
+
+
+def kategori_rengi(kategori):
+    return (getattr(ayarlar, "KATEGORI_RENKLERI", {}) or {}).get(kategori, "#B5B1A7")
+
+
+def gorsel_modu():
+    """'kapak', 'kaynak' ya da 'yok'. Eski ayar dosyalarıyla da çalışır."""
+    mod = getattr(ayarlar, "GORSEL", None)
+    if mod in ("kapak", "kaynak", "yok"):
+        return mod
+    return "kaynak" if getattr(ayarlar, "GORSEL_KULLAN", False) else "kapak"
+
+
 def karar_araci():
     """Claude'un cevabı serbest metin yerine bu forma doldurması, bozuk JSON sorununu ortadan kaldırır."""
     return {
@@ -273,12 +386,14 @@ def karar_araci():
                 "onem": {"type": "integer", "minimum": 1, "maximum": 5},
                 "neden": {"type": "string", "description": "Kararın tek cümlelik gerekçesi"},
                 "kategori": {"type": "string", "enum": list(ayarlar.KATEGORILER)},
+                "tur": {"type": "string", "enum": list(haber_turleri())},
+                "oyun_adi": {"type": "string", "description": "Haberin konusu olan oyunun ya da konunun kısa adı, en fazla 40 karakter"},
                 "etiketler": {"type": "array", "items": {"type": "string"}, "maxItems": 4},
                 "baslik": {"type": "string", "description": "Türkçe başlık, en fazla 90 karakter"},
                 "ozet": {"type": "string", "description": "1-2 cümlelik Türkçe özet, en fazla 220 karakter"},
                 "paragraflar": {"type": "array", "items": {"type": "string"}, "description": "2-4 kısa Türkçe paragraf"},
             },
-            "required": ["oyun_haberi", "tekrar", "onem", "neden", "kategori",
+            "required": ["oyun_haberi", "tekrar", "onem", "neden", "kategori", "tur", "oyun_adi",
                          "etiketler", "baslik", "ozet", "paragraflar"],
         },
     }
@@ -306,7 +421,13 @@ def claude_degerlendir(istemci, haber, govde, son_basliklar):
         raise ValueError("Yanıt uzunluk sınırında kesildi")
     sonuc = dict(sonuc)
     if sonuc.get("kategori") not in ayarlar.KATEGORILER:
-        sonuc["kategori"] = "Sektör"
+        sonuc["kategori"] = "Çoklu Platform" if "Çoklu Platform" in ayarlar.KATEGORILER else ayarlar.KATEGORILER[-1]
+    if sonuc.get("tur") not in haber_turleri():
+        sonuc["tur"] = "Haber"
+    sonuc["oyun_adi"] = re.sub(r"\s+", " ", str(sonuc.get("oyun_adi") or "")).strip()[:60]
+    if not sonuc["oyun_adi"]:
+        etiketler = sonuc.get("etiketler") or []
+        sonuc["oyun_adi"] = str(etiketler[0]) if etiketler else ""
     sonuc["etiketler"] = [str(e).strip() for e in (sonuc.get("etiketler") or []) if str(e).strip()][:4]
     sonuc["paragraflar"] = [p.strip() for p in (sonuc.get("paragraflar") or []) if str(p).strip()]
     try:
@@ -362,7 +483,77 @@ class WordPress:
         self.etiket_onbellek[anahtar] = yeni["id"]
         return yeni["id"]
 
-    def yazi_gonder(self, haber, sonuc):
+    def gorsel_yukle(self, veri, tur, ad, baslik, kaynak_adi):
+        """Görseli medya kütüphanesine yükler, alt metni ve kaynak notunu ekler; medya numarasını döner."""
+        y = self.oturum.post(
+            self.api + "/media", data=veri, timeout=90,
+            headers={"Content-Type": tur, "Content-Disposition": f'attachment; filename="{ad}"'},
+        )
+        if y.status_code >= 400:
+            raise RuntimeError(f"WordPress medya {y.status_code}: {y.text[:200]}")
+        medya_id = y.json()["id"]
+        try:
+            self._istek("POST", f"/media/{medya_id}", json={
+                "title": baslik,
+                "alt_text": baslik,
+                "caption": f"Görsel: {kaynak_adi}",
+            })
+        except RuntimeError:
+            pass  # görsel yüklendi; açıklama eklenemese de kullanılabilir
+        return medya_id
+
+    def medya_sil(self, medya_id):
+        try:
+            self._istek("DELETE", f"/media/{medya_id}", params={"force": "true"})
+        except RuntimeError:
+            pass
+
+    def haber_gorseli(self, haber, baslik, *adresler):
+        """Haberin görselini indirip yükler; ilk adres olmazsa sıradakini dener.
+        Hiçbiri olmazsa None döner ve haber görselsiz gider."""
+        if gorsel_modu() != "kaynak":
+            return None
+        adresler =[a for i, a in enumerate(adresler) if a and a not in adresler[:i]]
+        sorun = ""
+        for adres in adresler:
+            try:
+                veri, tur, uzanti = gorsel_indir(adres, haber["link"])
+            except Exception as e:
+                sorun = str(e)[:100]
+                continue
+            try:
+                return self.gorsel_yukle(veri, tur, dosya_adi(baslik, uzanti), baslik, haber["kaynak"])
+            except Exception as e:
+                log(f"    (görsel WordPress'e yüklenemedi: {str(e)[:100]})")
+                return None
+        if sorun:
+            log(f"    (görsel eklenemedi: {sorun})")
+        return None
+
+    def kapak_yukle(self, oyun_adi, kategori, tur, baslik):
+        """Habere özel kapak çizer ve medya kütüphanesine yükler. Sorun çıkarsa None döner."""
+        try:
+            from kapak import kapak_jpeg
+            veri = kapak_jpeg(oyun_adi or baslik, kategori, kategori_rengi(kategori),
+                              tur, haber_turleri().get(tur), tohum_metni=baslik)
+            y = self.oturum.post(
+                self.api + "/media", data=veri, timeout=90,
+                headers={"Content-Type": "image/jpeg",
+                         "Content-Disposition": f'attachment; filename="{dosya_adi(baslik, "jpg")}"'},
+            )
+            if y.status_code >= 400:
+                raise RuntimeError(f"WordPress medya {y.status_code}: {y.text[:200]}")
+            medya_id = y.json()["id"]
+            try:
+                self._istek("POST", f"/media/{medya_id}", json={"title": baslik, "alt_text": baslik})
+            except RuntimeError:
+                pass
+            return medya_id
+        except Exception as e:
+            log(f"    (kapak oluşturulamadı: {str(e)[:100]})")
+            return None
+
+    def yazi_gonder(self, haber, sonuc, medya_id=None):
         icerik = "\n".join(f"<p>{html.escape(p)}</p>" for p in sonuc["paragraflar"])
         icerik += (
             f'\n<p class="kaynak-notu">Kaynak: <a href="{html.escape(haber["link"])}" '
@@ -385,16 +576,27 @@ class WordPress:
                 "mrhksc_kaynak_adi": haber["kaynak"],
                 "mrhksc_kaynak_url": haber["link"],
                 "mrhksc_onem": sonuc["onem"],
+                "mrhksc_tur": sonuc.get("tur", "Haber"),
+                "mrhksc_oyun": sonuc.get("oyun_adi", ""),
             },
         }
+        if medya_id:
+            veri["featured_media"] = medya_id
         try:
             return self._istek("POST", "/posts", json=veri)
         except RuntimeError as e:
-            # Tema henüz yüklenmediyse özel alanlar reddedilebilir; onlarsız tekrar dene
-            if "meta" in str(e).lower():
+            # Tema henüz güncellenmediyse yeni özel alanlar reddedilebilir: önce onlarsız, sonra hiç meta olmadan dene
+            if "meta" not in str(e).lower():
+                raise
+            for alan in ("mrhksc_tur", "mrhksc_oyun"):
+                veri["meta"].pop(alan, None)
+            try:
+                return self._istek("POST", "/posts", json=veri)
+            except RuntimeError as e2:
+                if "meta" not in str(e2).lower():
+                    raise
                 veri.pop("meta")
                 return self._istek("POST", "/posts", json=veri)
-            raise
 
 
 # ------------------------------------------------------------------
@@ -451,8 +653,11 @@ def calistir(deneme=False):
             break
         denenen += 1
         son_basliklar = [b["baslik"] for b in durum["yayinlanan_basliklar"]]
+        govde, sayfa_gorsel = makale_oku(h["link"])
+        rss_gorsel = h.get("rss_gorsel", "")
+        gorsel_adresi = sayfa_gorsel or rss_gorsel
         try:
-            sonuc = claude_degerlendir(istemci, h, makale_metni(h["link"]), son_basliklar)
+            sonuc = claude_degerlendir(istemci, h, govde, son_basliklar)
         except Exception as e:
             hatalar = durum.setdefault("hatalar", {})
             hatalar[h["anahtar"]] = hatalar.get(h["anahtar"], 0) + 1
@@ -481,17 +686,31 @@ def calistir(deneme=False):
             continue
 
         if deneme:
-            log(f"\n  + [{sonuc['kategori']}] ({sonuc['onem']}/5) {sonuc['baslik']}")
+            log(f"\n  + [{sonuc['kategori']} · {sonuc['tur']}] ({sonuc['onem']}/5) {sonuc['baslik']}")
             log(f"    Özet: {sonuc['ozet']}")
             for p in sonuc["paragraflar"]:
                 log(f"    {p}")
-            log(f"    Etiketler: {', '.join(sonuc['etiketler'])}  |  Kaynak: {h['kaynak']} {h['link']}\n")
+            log(f"    Etiketler: {', '.join(sonuc['etiketler'])}  |  Kaynak: {h['kaynak']} {h['link']}")
+            if gorsel_modu() == "kapak":
+                log(f"    Kapak: {sonuc['oyun_adi']}  |  Tür: {sonuc['tur']}\n")
+            else:
+                log(f"    Görsel: {gorsel_adresi or '(bulunamadı)'}  |  Tür: {sonuc['tur']}\n")
         else:
+            mod = gorsel_modu()
+            if mod == "kapak":
+                medya_id = wp.kapak_yukle(sonuc["oyun_adi"], sonuc["kategori"], sonuc["tur"], sonuc["baslik"])
+            elif mod == "kaynak":
+                medya_id = wp.haber_gorseli(h, sonuc["baslik"], sayfa_gorsel, rss_gorsel)
+            else:
+                medya_id = None
             try:
-                yazi = wp.yazi_gonder(h, sonuc)
-                log(f"  + Gönderildi ({yazi.get('status')}): [{sonuc['kategori']}] {sonuc['baslik']}")
+                yazi = wp.yazi_gonder(h, sonuc, medya_id)
+                gorsel_notu = "görselli" if medya_id else "görselsiz"
+                log(f"  + Gönderildi ({yazi.get('status')}, {gorsel_notu}): [{sonuc['kategori']} · {sonuc['tur']}] {sonuc['baslik']}")
             except Exception as e:
                 log(f"  ! WordPress hatası: {e}")
+                if medya_id:
+                    wp.medya_sil(medya_id)  # boşta kalan görseli temizle
                 durum["linkler"].pop(h["anahtar"], None)  # sonraki çalışmada tekrar dene
                 continue
 
@@ -504,12 +723,85 @@ def calistir(deneme=False):
     ozet_yaz()
 
 
+def gorsel_tamamla(en_fazla=150):
+    """Haber hattının daha önce görselsiz gönderdiği haberlere (taslak ve yayında) görsel ekler.
+    Kapak modunda kapak çizer, kaynak modunda kaynağın görselini alır. Yapay zeka kullanmaz.
+    Elle eklenmiş haberlere ve zaten görseli olan haberlere dokunmaz."""
+    mod = gorsel_modu()
+    if mod == "yok":
+        log("Görsel ayarı 'yok' olduğu için yapılacak bir şey yok.")
+        ozet_yaz()
+        return
+    wp = WordPress(ortam("WP_URL"), ortam("WP_USER"), ortam("WP_APP_PASSWORD"))
+    log(f"WordPress bağlantısı tamam ({wp.baglanti_testi()}). Mod: {mod}. Görselsiz haberler aranıyor...")
+    kategoriler = {k["id"]: html.unescape(k["name"])
+                   for k in wp._istek("GET", "/categories", params={"per_page": 100, "hide_empty": "false"})}
+    etiket_adlari = {}
+
+    def etiket_adi(etiket_id):
+        if etiket_id not in etiket_adlari:
+            try:
+                etiket_adlari[etiket_id] = html.unescape(wp._istek("GET", f"/tags/{etiket_id}")["name"])
+            except RuntimeError:
+                etiket_adlari[etiket_id] = ""
+        return etiket_adlari[etiket_id]
+
+    eklenen, bulunamayan, sayfa, bakilan = 0, 0, 1, 0
+    while bakilan < en_fazla:
+        try:
+            yazilar = wp._istek("GET", "/posts", params={
+                "status": "publish,draft,pending,future", "context": "edit", "per_page": 50, "page": sayfa,
+                "orderby": "date", "order": "desc", "_fields": "id,title,featured_media,meta,categories,tags",
+            })
+        except RuntimeError as e:
+            if "rest_post_invalid_page_number" in str(e):
+                break
+            raise
+        if not yazilar:
+            break
+        for y in yazilar:
+            bakilan += 1
+            meta = y.get("meta") if isinstance(y.get("meta"), dict) else {}
+            kaynak_url = meta.get("mrhksc_kaynak_url")
+            if not kaynak_url or y.get("featured_media"):
+                continue
+            baslik = html.unescape((y.get("title") or {}).get("raw") or (y.get("title") or {}).get("rendered") or "")
+            if mod == "kapak":
+                kat_adlari = [kategoriler.get(i, "") for i in y.get("categories") or []]
+                kategori = next((k for k in kat_adlari if k in ayarlar.KATEGORILER), None) \
+                    or (kat_adlari[0] if kat_adlari else "Çoklu Platform")
+                oyun = meta.get("mrhksc_oyun") or next((etiket_adi(t) for t in (y.get("tags") or []) if etiket_adi(t)), "")
+                tur = meta.get("mrhksc_tur") or "Haber"
+                medya_id = wp.kapak_yukle(oyun or baslik, kategori, tur, baslik)
+            else:
+                _, adres = makale_oku(kaynak_url)
+                haber = {"link": kaynak_url, "kaynak": meta.get("mrhksc_kaynak_adi") or "Kaynak"}
+                medya_id = wp.haber_gorseli(haber, baslik, adres)
+            if not medya_id:
+                bulunamayan += 1
+                log(f"  - Görsel eklenemedi: {baslik[:70]}")
+                continue
+            try:
+                wp._istek("POST", f"/posts/{y['id']}", json={"featured_media": medya_id})
+                eklenen += 1
+                log(f"  + {'Kapak' if mod == 'kapak' else 'Görsel'} eklendi: {baslik[:70]}")
+            except RuntimeError as e:
+                wp.medya_sil(medya_id)
+                log(f"  ! Eklenemedi: {baslik[:60]} ({str(e)[:80]})")
+        sayfa += 1
+    log(f"Bitti: {bakilan} yazıya bakıldı, {eklenen} habere görsel eklendi, {bulunamayan} haberde eklenemedi.")
+    ozet_yaz()
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="mrhksc.com oyun haberi hattı")
     ap.add_argument("--deneme", action="store_true", help="WordPress'e göndermeden sonuçları göster")
     ap.add_argument("--kaynak-testi", action="store_true", help="Sadece RSS kaynaklarını kontrol et")
+    ap.add_argument("--gorsel-tamamla", action="store_true", help="Görselsiz gönderilmiş haberlere görsel ekle")
     arg = ap.parse_args()
     if arg.kaynak_testi:
         kaynak_testi()
+    elif arg.gorsel_tamamla:
+        gorsel_tamamla()
     else:
         calistir(deneme=arg.deneme)
