@@ -28,6 +28,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -51,6 +52,26 @@ GUNLUK = []  # çalışma özeti (GitHub'da özet sayfasına yazılır)
 def log(mesaj):
     print(mesaj, flush=True)
     GUNLUK.append(mesaj)
+
+
+_TR_HARF = str.maketrans({"ı": "i", "İ": "i", "ş": "s", "Ş": "s", "ğ": "g", "Ğ": "g",
+                          "ç": "c", "Ç": "c", "ö": "o", "Ö": "o", "ü": "u", "Ü": "u"})
+
+
+def aksansiz(metin):
+    """Türkçe harfleri ve şapka/aksanları sadeleştirir: "Yapay Zekâ" -> "Yapay Zeka"."""
+    metin = unicodedata.normalize("NFKD", metin.translate(_TR_HARF))
+    return "".join(h for h in metin if not unicodedata.combining(h))
+
+
+def etiket_anahtari(ad):
+    """Etiket adlarını karşılaştırmak için ortak biçim: küçük harf, aksansız, tek boşluk."""
+    return " ".join(aksansiz(ad).casefold().split())
+
+
+def etiket_slug(ad):
+    """WordPress'in üreteceği kısa adın aynısı: "Yapay Zekâ" -> "yapay-zeka"."""
+    return re.sub(r"[^a-z0-9]+", "-", etiket_anahtari(ad)).strip("-")
 
 
 # ------------------------------------------------------------------
@@ -445,6 +466,14 @@ class WordPress:
     def __init__(self, url, kullanici, sifre):
         self.api = url.rstrip("/") + "/wp-json/wp/v2"
         self.oturum = requests.Session()
+        # Site anlık yanıt vermezse bağlantıyı 4 kez, giderek artan aralıklarla (10, 20, 40 sn) yeniden dene.
+        # Sadece bağlantı kurulamadığında denenir: istek siteye ulaştıysa tekrar gönderilmez (çift haber olmaz).
+        from requests.adapters import HTTPAdapter
+        from urllib3.util.retry import Retry
+        tekrar = Retry(total=4, connect=4, read=0, status=0, other=0, backoff_factor=5,
+                       allowed_methods=None, raise_on_status=False)
+        self.oturum.mount("https://", HTTPAdapter(max_retries=tekrar))
+        self.oturum.mount("http://", HTTPAdapter(max_retries=tekrar))
         self.oturum.auth = (kullanici, sifre.replace(" ", ""))
         self.oturum.headers["User-Agent"] = TARAYICI
         self.kategori_onbellek = {}
@@ -471,17 +500,44 @@ class WordPress:
                 log(f"Kategori oluşturuldu: {ad}")
 
     def etiket_id(self, ad):
-        anahtar = ad.lower()
+        """Etiketi bulur, yoksa oluşturur.
+
+        "Pokémon" / "Pokemon" veya "Yapay Zekâ" / "Yapay Zeka" gibi yalnızca
+        şapka/aksan farkı olan adları aynı etiket sayar; böylece WordPress'te
+        "pokemon-2" gibi kopya etiketler açılmaz.
+        """
+        anahtar = etiket_anahtari(ad)
+        if not anahtar:
+            return None
         if anahtar in self.etiket_onbellek:
             return self.etiket_onbellek[anahtar]
-        bulunan = self._istek("GET", "/tags", params={"search": ad, "per_page": 20})
-        for e in bulunan:
-            if html.unescape(e["name"]).lower() == anahtar:
-                self.etiket_onbellek[anahtar] = e["id"]
-                return e["id"]
-        yeni = self._istek("POST", "/tags", json={"name": ad})
-        self.etiket_onbellek[anahtar] = yeni["id"]
-        return yeni["id"]
+
+        def kaydet(etiket_no):
+            self.etiket_onbellek[anahtar] = etiket_no
+            return etiket_no
+
+        # 1) Kısa adla (slug) doğrudan ara: "pokemon", "yapay-zeka"
+        for e in self._istek("GET", "/tags", params={"slug": etiket_slug(ad)}):
+            return kaydet(e["id"])
+        # 2) Adla ara; hem aksanlı hem aksansız biçimi dene
+        aramalar = [ad]
+        sade = aksansiz(ad)
+        if sade.lower() != ad.lower():
+            aramalar.append(sade)
+        for arama in aramalar:
+            for e in self._istek("GET", "/tags", params={"search": arama, "per_page": 50}):
+                if (etiket_anahtari(html.unescape(e["name"])) == anahtar
+                        or etiket_anahtari(e.get("slug", "").replace("-", " ")) == anahtar):
+                    return kaydet(e["id"])
+        # 3) Yoksa oluştur; WordPress "zaten var" derse onun numarasını kullan
+        try:
+            yeni = self._istek("POST", "/tags", json={"name": ad})
+        except RuntimeError as hata:
+            eslesme = re.search(r'"term_id"\s*:\s*(\d+)', str(hata))
+            if "term_exists" in str(hata) and eslesme:
+                return kaydet(int(eslesme.group(1)))
+            raise
+        return kaydet(yeni["id"])
 
     def gorsel_yukle(self, veri, tur, ad, baslik, kaynak_adi):
         """Görseli medya kütüphanesine yükler, alt metni ve kaynak notunu ekler; medya numarasını döner."""
@@ -562,9 +618,11 @@ class WordPress:
         etiketler = []
         for e in sonuc["etiketler"]:
             try:
-                etiketler.append(self.etiket_id(e))
+                no = self.etiket_id(e)
             except RuntimeError:
-                pass
+                continue
+            if no and no not in etiketler:
+                etiketler.append(no)
         veri = {
             "title": sonuc["baslik"],
             "content": icerik,
@@ -799,9 +857,16 @@ if __name__ == "__main__":
     ap.add_argument("--kaynak-testi", action="store_true", help="Sadece RSS kaynaklarını kontrol et")
     ap.add_argument("--gorsel-tamamla", action="store_true", help="Görselsiz gönderilmiş haberlere görsel ekle")
     arg = ap.parse_args()
-    if arg.kaynak_testi:
-        kaynak_testi()
-    elif arg.gorsel_tamamla:
-        gorsel_tamamla()
-    else:
-        calistir(deneme=arg.deneme)
+    try:
+        if arg.kaynak_testi:
+            kaynak_testi()
+        elif arg.gorsel_tamamla:
+            gorsel_tamamla()
+        else:
+            calistir(deneme=arg.deneme)
+    except (requests.ConnectionError, requests.Timeout) as e:
+        log("HATA: Siteye bağlanılamadı (birkaç kez denendi). Site o an yanıt vermiyor olabilir; "
+            "bir sonraki çalışmada kendiliğinden tekrar denenir.")
+        log(f"Ayrıntı: {str(e)[:200]}")
+        ozet_yaz()
+        sys.exit(1)
