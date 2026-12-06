@@ -200,6 +200,8 @@
   "a51d7bd33b52aea2": 1796433873.715824,
   "a5bf9f2710d88479": 1796392873.8473902,
   "a72219c1433dffa3": 1796488012.089885,
+  "a7ff7d04da7a0483": 1796583180.3745503,
+  "a82b757c094800bf": 1796583190.1427672,
   "a8c7764e39f7b6be": 1796392873.8473902,
   "ab7725945733c459": 1796433878.826837,
   "ac0501ba51e91de7": 1796468278.0558145,
@@ -228,6 +230,7 @@
   "c2963edb256934c0": 1796475212.0769463,
   "c2de5d7e6baa2e1e": 1796579330.5416548,
   "c3d4a7ae4c6fef38": 1796579335.5754116,
+  "c5c7f5e011097ead": 1796583157.575222,
   "c60ca8a12c7e9865": 1796433918.487868,
   "c793f2684a609b76": 1796428692.4105144,
   "c7e3284b13e37c66": 1796409120.5422263,
@@ -245,6 +248,7 @@
   "cf9a3b37464577d6": 1796413478.4691942,
   "cfc0089233c844ce": 1796392873.8473902,
   "d04972b1827b47f9": 1796409030.959053,
+  "d0b1015890a18fa4": 1796583175.1413238,
   "d0dee1cff5810d51": 1796404252.7973013,
   "d36d99d12b3b2603": 1796417694.2384932,
   "d3ab17e6088d84bf": 1796404237.8153691,
@@ -282,6 +286,7 @@
   "efc12cd21c68a013": 1796417688.595403,
   "f00d4985d1046a26": 1796404187.5971463,
   "f09acac655806d63": 1796487963.480588,
+  "f131993e95519bfa": 1796583169.5639708,
   "f135685c5be7fb80": 1796491519.356217,
   "f15788c95b75aa74": 1796417753.0392268,
   "f16c1f62f90bf855": 1796468279.8089595,
@@ -301,14 +306,6 @@
   "ffdaae1256107a6f": 1796421265.4638746
  },
  "yayinlanan_basliklar": [
-  {
-   "baslik": "Marvel's Wolverine'e Aralık güncellemesi: Permadeath modu ve yeni denemeler geldi",
-   "zaman": 1796400314.4604974
-  },
-  {
-   "baslik": "Where Winds Meet'in en büyük genişlemesi Jiangnan 25 Aralık'ta çıkıyor",
-   "zaman": 1796400329.9392242
-  },
   {
    "baslik": "PUBG yaratıcısı Brendan Greene'in stüdyosu PlayerUnknown Productions iflas etti",
    "zaman": 1796400347.5073373
@@ -620,6 +617,14 @@
   {
    "baslik": "Bethesda, terminal hastalığı olan bir hayranı Elder Scrolls VI'yı denemeye davet etti",
    "zaman": 1796579370.5906823
+  },
+  {
+   "baslik": "Modder, GTA 6'daki Street Trash 3 haritasını Jason ve Lucia ile gezdi",
+   "zaman": 1796583166.5533745
+  },
+  {
+   "baslik": "Power Rangers: Battle for the Grid tüm mağazalardan kaldırılıyor",
+   "zaman": 1796583188.1636844
   }
  ]
 }
