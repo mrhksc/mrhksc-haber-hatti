@@ -30,6 +30,7 @@
   "10feb2da611ab7bb": 1796413500.1206315,
   "1179630c7273e1fa": 1796468271.0961392,
   "11e059df082f26d2": 1796541171.017345,
+  "12b7c44385640c53": 1796564482.37783,
   "1485e7492f860bab": 1796428650.1256568,
   "14ce94f323615679": 1796395666.4248004,
   "1543fee53b4a0fc5": 1796400393.0895581,
@@ -38,6 +39,7 @@
   "1670381895f12a90": 1796413516.0630224,
   "17f7224826631fd5": 1796433958.986876,
   "19271bca180aea05": 1796404172.3379865,
+  "1989572a94f15401": 1796564453.9803247,
   "1ac74ff4519ad315": 1796468275.9643033,
   "1b2ceca4da15f180": 1796425064.138274,
   "1c779bb9913303ca": 1796395672.3335238,
@@ -85,6 +87,7 @@
   "43bf74a5d5439ce5": 1796428683.2670197,
   "4476b2796e1bb835": 1796392873.8473902,
   "4492b49f9d6a1112": 1796471678.42041,
+  "4559b62d9bf2c197": 1796564470.8859339,
   "4566ea2c4e37143c": 1796560050.5155013,
   "4582affcf339de5e": 1796502372.0973976,
   "45b0687427e9141b": 1796392879.7185283,
@@ -232,6 +235,7 @@
   "d4e79df2d42ac005": 1796413471.8832414,
   "d4ffd71dba20a1b0": 1796509261.4710786,
   "d5201b05f6c062b4": 1796433954.364919,
+  "d6e4cf52a8d0f277": 1796564459.3355026,
   "d91f2f2c70971fb5": 1796417646.7419875,
   "dc0f3ddc4b5c5410": 1796421338.3545508,
   "ddc76db41e467642": 1796487969.1123927,
@@ -278,14 +282,6 @@
   "ffdaae1256107a6f": 1796421265.4638746
  },
  "yayinlanan_basliklar": [
-  {
-   "baslik": "PC Gaming Show'da altı Xbox Game Pass oyunu için yeni fragman geldi",
-   "zaman": 1796392956.875986
-  },
-  {
-   "baslik": "Activision, Halo'nun yeni oyunu için Methodical Games'i satın aldı",
-   "zaman": 1796392972.860088
-  },
   {
    "baslik": "Thief Remastered çıktı, hayran yapımı The Black Parade modu güncellendi",
    "zaman": 1796392991.3006077
@@ -597,6 +593,14 @@
   {
    "baslik": "Stephen Root, GTA 6'da Brian için 15.000 satır ADR kaydettiğini söyledi",
    "zaman": 1796560085.3045428
+  },
+  {
+   "baslik": "Tabletop Simulator geliştiricisi, 2.0 güncellemesinde yapay zekâ varlığı olmadığını söyledi",
+   "zaman": 1796564466.1247237
+  },
+  {
+   "baslik": "Resident Evil Veronica, The Game Awards 2026'da yer alacak",
+   "zaman": 1796564475.681208
   }
  ]
 }
