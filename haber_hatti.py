@@ -73,6 +73,37 @@ def etiket_slug(ad):
     """WordPress'in üreteceği kısa adın aynısı: "Yapay Zekâ" -> "yapay-zeka"."""
     return re.sub(r"[^a-z0-9]+", "-", etiket_anahtari(ad)).strip("-")
 
+def metin_listesi(deger, paragraf=False):
+    """Yapay zekânın verdiği listeyi temizler.
+
+    Yapay zekâ bazen listeyi gerçek liste yerine '["...", "..."]' biçiminde tek
+    bir metin olarak döndürüyor. Bu metin olduğu gibi kullanılırsa program onu
+    harf harf dolaşıp her harfi ayrı paragraf yapıyor. Burada metin önce
+    listeye çevrilir.
+    """
+    if isinstance(deger, str):
+        metin = deger.strip()
+        if metin.startswith("["):
+            try:
+                deger = json.loads(metin)
+            except ValueError:
+                deger = [metin.strip("[]")]
+        elif paragraf:
+            deger = re.split(r"\n+", metin)
+        else:
+            deger = metin.split(",")
+    if not isinstance(deger, (list, tuple)):
+        return []
+    temiz = []
+    for oge in deger:
+        if isinstance(oge, (list, tuple)):
+            oge = " ".join(str(x) for x in oge)
+        oge = re.sub(r"\s+", " ", str(oge)).strip().strip('"').strip()
+        if oge:
+            temiz.append(oge)
+    return temiz
+
+
 
 # ------------------------------------------------------------------
 # Durum (daha önce görülen haberler)
@@ -449,8 +480,8 @@ def claude_degerlendir(istemci, haber, govde, son_basliklar):
     if not sonuc["oyun_adi"]:
         etiketler = sonuc.get("etiketler") or []
         sonuc["oyun_adi"] = str(etiketler[0]) if etiketler else ""
-    sonuc["etiketler"] = [str(e).strip() for e in (sonuc.get("etiketler") or []) if str(e).strip()][:4]
-    sonuc["paragraflar"] = [p.strip() for p in (sonuc.get("paragraflar") or []) if str(p).strip()]
+    sonuc["etiketler"] = metin_listesi(sonuc.get("etiketler"))[:4]
+    sonuc["paragraflar"] = metin_listesi(sonuc.get("paragraflar"), paragraf=True)
     try:
         sonuc["onem"] = int(sonuc.get("onem", 0))
     except (TypeError, ValueError):
@@ -739,7 +770,8 @@ def calistir(deneme=False):
         if sonuc["onem"] < ayarlar.MIN_ONEM:
             log(f"  - Önemsiz ({sonuc['onem']}/5): {h['baslik'][:70]}")
             continue
-        if not sonuc.get("baslik") or len(sonuc["paragraflar"]) < 2:
+        if (not sonuc.get("baslik") or len(sonuc["paragraflar"]) < 2
+                or min(len(p) for p in sonuc["paragraflar"]) < 40):
             log(f"  - Eksik metin üretildi, atlandı: {h['baslik'][:70]}")
             continue
 
