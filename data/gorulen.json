@@ -3,6 +3,7 @@
  "linkler": {
   "0087fdaa8f4ee481": 1796392904.964494,
   "0181135bfbe88063": 1796404151.5843885,
+  "02bd1a607767d5f3": 1796568752.5048664,
   "04aa44877821006c": 1796421249.4337683,
   "04ea2eddd1bc056e": 1796471676.8785949,
   "059e4daca3d48292": 1796433883.693794,
@@ -49,6 +50,7 @@
   "1eb95551435fe8e2": 1796425083.078149,
   "2007c934f61c79fa": 1796409125.4298997,
   "2052309c4cdce2f0": 1796525664.2129807,
+  "21c97845b4ca809f": 1796568777.3623722,
   "2229ee3c0ca72fd8": 1796409077.5877948,
   "232edf7ee946ea50": 1796499214.7926307,
   "246890005defb6f1": 1796475228.65185,
@@ -115,6 +117,7 @@
   "57a932e86c533644": 1796417747.6886113,
   "58f1cd80fd5019da": 1796417646.7419875,
   "592abba39d536c42": 1796553015.334615,
+  "59aebe5b033cf712": 1796568759.933811,
   "59e229327ed0721f": 1796404177.0442057,
   "5a5cd4bb39674e4a": 1796413529.2129092,
   "5bc0c1f4945f4de2": 1796499194.568582,
@@ -156,6 +159,8 @@
   "7ee9d8de58b533fe": 1796400349.2116883,
   "82f4cc03e8ca8b0d": 1796413448.035667,
   "838004a4783dff6e": 1796487986.6431344,
+  "84c166841dfa0437": 1796568754.54713,
+  "850b56484390dd67": 1796568741.219637,
   "88cda9d5022e9aa4": 1796487975.9956417,
   "8919aaf3eab74f20": 1796475217.379107,
   "893133093efff582": 1796404217.1926494,
@@ -249,6 +254,7 @@
   "e65efa0e5bc74d3d": 1796404288.9988081,
   "e67ea01648be53a3": 1796479915.8954852,
   "e759f00fa65398d1": 1796491524.892079,
+  "e832da779592fc5f": 1796568769.493448,
   "e8501b01c87c62cf": 1796428678.8013635,
   "e93682a496f2ea9f": 1796433938.094741,
   "e9a01c605cb8e00e": 1796499227.8626106,
@@ -282,14 +288,6 @@
   "ffdaae1256107a6f": 1796421265.4638746
  },
  "yayinlanan_basliklar": [
-  {
-   "baslik": "Thief Remastered çıktı, hayran yapımı The Black Parade modu güncellendi",
-   "zaman": 1796392991.3006077
-  },
-  {
-   "baslik": "Sanitarium Enhanced 15 Aralık'ta PS5, Xbox Series, PS4 ve PC için çıkıyor",
-   "zaman": 1796395660.6017761
-  },
   {
    "baslik": "Thief Remastered'da ses tasarımı, telif sorunu yüzünden Black Parade yerine yeni içerik getirdi",
    "zaman": 1796395685.8535337
@@ -601,6 +599,14 @@
   {
    "baslik": "Resident Evil Veronica, The Game Awards 2026'da yer alacak",
    "zaman": 1796564475.681208
+  },
+  {
+   "baslik": "Silver Palace'a Resident Evil esintili House of Greed çok oyunculu modu geliyor",
+   "zaman": 1796568746.6746771
+  },
+  {
+   "baslik": "GTA 6, \"güç fantezisi\" olmayı sürdürüyor ama Rockstar daha fazlasını hedefliyor",
+   "zaman": 1796568765.4499488
   }
  ]
 }
