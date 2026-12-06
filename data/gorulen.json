@@ -13,6 +13,7 @@
   "0863f924c2083805": 1796499161.8675733,
   "09f6a13cd4190cf1": 1796413467.7432551,
   "0a1661e3d97bdedb": 1796433896.9792864,
+  "0aad5e9275a5fdee": 1796572191.5815818,
   "0af266ac68147f8d": 1796425007.4505098,
   "0b645828f0456096": 1796505855.694307,
   "0bd21f24f3466944": 1796505849.6139672,
@@ -20,6 +21,7 @@
   "0d69e1e73e7fd422": 1796560071.3992987,
   "0d7df44725e3f611": 1796400294.9977248,
   "0dae8d3e9f1e3a27": 1796428661.4053361,
+  "0df2ed3cff755c88": 1796572178.8976429,
   "0ebda4253a394027": 1796395699.2816277,
   "0ee182b31c7404c1": 1796421317.7764845,
   "0ee3e08ff4b7f1e2": 1796400294.9977248,
@@ -173,6 +175,7 @@
   "92107c2fd2c72958": 1796502345.2276564,
   "92ac2f4021b8943f": 1796395716.2654855,
   "9319df0096e7a9d1": 1796502366.5154836,
+  "941843dc285cf316": 1796572202.7763608,
   "9435925f14bd3053": 1796409051.7110035,
   "96663850d8e76a2d": 1796425002.2988641,
   "9740361ef26cb4e8": 1796409003.965389,
@@ -228,6 +231,7 @@
   "cb4f059153dd2547": 1796404182.755533,
   "cb6dd35ce2993856": 1796421350.6582701,
   "cb9f607e729fc851": 1796428690.1627362,
+  "cdfd2ca10c20a98c": 1796572173.4113734,
   "ce74cccbb81692b6": 1796421296.3730423,
   "cea889c12732fdf1": 1796516453.9342182,
   "cf9a3b37464577d6": 1796413478.4691942,
@@ -288,14 +292,6 @@
   "ffdaae1256107a6f": 1796421265.4638746
  },
  "yayinlanan_basliklar": [
-  {
-   "baslik": "Thief Remastered'da ses tasarımı, telif sorunu yüzünden Black Parade yerine yeni içerik getirdi",
-   "zaman": 1796395685.8535337
-  },
-  {
-   "baslik": "Rayman Legends Retold Xbox Series X|S için çıktı",
-   "zaman": 1796395727.1128242
-  },
   {
    "baslik": "Genshin Impact 7.3 güncellemesi \"The World She Loves\" 16 Aralık'ta geliyor",
    "zaman": 1796395746.1213317
@@ -607,6 +603,14 @@
   {
    "baslik": "GTA 6, \"güç fantezisi\" olmayı sürdürüyor ama Rockstar daha fazlasını hedefliyor",
    "zaman": 1796568765.4499488
+  },
+  {
+   "baslik": "Nightdive, Thief Remastered'da System Shock 2 ekibinin deneyimlerinden yararlandı",
+   "zaman": 1796572186.4077718
+  },
+  {
+   "baslik": "Fortnite'ta 22 üst üste galibiyetle Thor'un çekici herkes için açıldı",
+   "zaman": 1796572196.660125
   }
  ]
 }
