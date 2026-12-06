@@ -237,6 +237,7 @@
   "c835e25598e00452": 1796409037.0592113,
   "c869f088640478f2": 1796428668.7525275,
   "c8b32af55624090d": 1796529531.7934923,
+  "c9c49e41790e6606": 1796586984.1382513,
   "cae9c5a2dc2f075e": 1796417646.7419875,
   "cb4f059153dd2547": 1796404182.755533,
   "cb6dd35ce2993856": 1796421350.6582701,
@@ -248,6 +249,7 @@
   "cf9a3b37464577d6": 1796413478.4691942,
   "cfc0089233c844ce": 1796392873.8473902,
   "d04972b1827b47f9": 1796409030.959053,
+  "d07d8783dea5f3d4": 1796586978.7139106,
   "d0b1015890a18fa4": 1796583175.1413238,
   "d0dee1cff5810d51": 1796404252.7973013,
   "d36d99d12b3b2603": 1796417694.2384932,
@@ -306,10 +308,6 @@
   "ffdaae1256107a6f": 1796421265.4638746
  },
  "yayinlanan_basliklar": [
-  {
-   "baslik": "PUBG yaratıcısı Brendan Greene'in stüdyosu PlayerUnknown Productions iflas etti",
-   "zaman": 1796400347.5073373
-  },
   {
    "baslik": "Gran Turismo 7, Yamauchi'ye göre serinin en çok satan oyunu olabilir",
    "zaman": 1796400365.0297623
@@ -625,6 +623,10 @@
   {
    "baslik": "Power Rangers: Battle for the Grid tüm mağazalardan kaldırılıyor",
    "zaman": 1796583188.1636844
+  },
+  {
+   "baslik": "PUBG yaratıcısı Brendan Greene'in stüdyosu iflas etti",
+   "zaman": 1796586987.8353424
   }
  ]
 }
