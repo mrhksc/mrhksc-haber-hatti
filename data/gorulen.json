@@ -53,12 +53,14 @@
   "1eb3129fab870888": 1796433942.3414218,
   "1eb6f042e78f0d63": 1796409024.548618,
   "1eb95551435fe8e2": 1796425083.078149,
+  "1f2be7fdf6ee74dd": 1796600815.013891,
   "2007c934f61c79fa": 1796409125.4298997,
   "2052309c4cdce2f0": 1796525664.2129807,
   "21c97845b4ca809f": 1796568777.3623722,
   "2229ee3c0ca72fd8": 1796409077.5877948,
   "232edf7ee946ea50": 1796499214.7926307,
   "246890005defb6f1": 1796475228.65185,
+  "251323ae8bee4841": 1796600804.0704772,
   "2547486ec81730d8": 1796425078.2957418,
   "2577381f419ff689": 1796425031.5097744,
   "28814045055f789c": 1796413449.8546839,
@@ -318,10 +320,6 @@
   "ffdaae1256107a6f": 1796421265.4638746
  },
  "yayinlanan_basliklar": [
-  {
-   "baslik": "Dispatch'in ikinci sezonu geliyor, AdHoc onayladı",
-   "zaman": 1796400405.4254932
-  },
   {
    "baslik": "EA: Marvel's Iron Man'in fiziksel sürümü gerçek disk içerecek",
    "zaman": 1796404163.0310223
@@ -637,6 +635,10 @@
   {
    "baslik": "MrBeast'in GTA 6 meydan okumasında katılımcı 43 saniye farkla kaybetti",
    "zaman": 1796597380.8493485
+  },
+  {
+   "baslik": "Bethesda, kanser hastası bir hayranı The Elder Scrolls 6'nın erken sürümüne davet etti",
+   "zaman": 1796600808.741803
   }
  ]
 }
