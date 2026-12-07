@@ -255,6 +255,7 @@
   "cb4f059153dd2547": 1796404182.755533,
   "cb6dd35ce2993856": 1796421350.6582701,
   "cb9f607e729fc851": 1796428690.1627362,
+  "cd5a202ac22736e7": 1796611278.7344353,
   "cdfd2ca10c20a98c": 1796572173.4113734,
   "ce74cccbb81692b6": 1796421296.3730423,
   "cea24ed23cee1af5": 1796579365.0932202,
@@ -322,10 +323,6 @@
   "ffdaae1256107a6f": 1796421265.4638746
  },
  "yayinlanan_basliklar": [
-  {
-   "baslik": "Alien Trilogy'nin Definitive Edition sürümü 2027'de çıkacak",
-   "zaman": 1796404195.9865983
-  },
   {
    "baslik": "AMD, Nvidia'nın DLSS 5'ine karşılık neural rendering üzerinde çalıştığını doğruladı",
    "zaman": 1796404236.0836046
@@ -641,6 +638,10 @@
   {
    "baslik": "Fire Emblem: Fortune's Weave'in ikinci DLC dalgası 16 Aralık'ta çıkıyor",
    "zaman": 1796605984.6038551
+  },
+  {
+   "baslik": "Arkham Horror: The Card Game'in dijital sürümü 2027'de geliyor",
+   "zaman": 1796611288.042063
   }
  ]
 }
