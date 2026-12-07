@@ -124,7 +124,7 @@ def durum_kaydet(durum):
     durum["linkler"] = {k: v for k, v in durum["linkler"].items() if simdi - v < 14 * 86400}
     durum["yayinlanan_basliklar"] = [
         b for b in durum["yayinlanan_basliklar"] if simdi - b["zaman"] < 3 * 86400
-    ][-80:]
+    ][-300:]
     hatalar = [(k, v) for k, v in durum.get("hatalar", {}).items() if k not in durum["linkler"]]
     durum["hatalar"] = dict(hatalar[-200:])
     DURUM_DOSYASI.parent.mkdir(parents=True, exist_ok=True)
@@ -165,6 +165,37 @@ def benzerlik(a, b):
     if not a or not b:
         return 0.0
     return len(a & b) / len(a | b)
+
+
+_ROMA = {"ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6", "vii": "7", "viii": "8", "ix": "9", "x": "10"}
+
+
+def ad_parcalari(metin):
+    """Oyun adı karşılaştırması için kelimeler: aksansız, küçük harf, VI -> 6."""
+    parcalar = re.findall(r"[a-z0-9]+", etiket_anahtari(metin))
+    return [_ROMA.get(p, p) for p in parcalar if p not in ("the", "a", "an")]
+
+
+def ayni_oyun(oyun, baslik):
+    """Oyun adının bütün kelimeleri başlıkta geçiyor mu? ("The Elder Scrolls VI" ~ "Elder Scrolls 6'nın")"""
+    oyun_k = ad_parcalari(oyun)
+    return bool(oyun_k) and set(oyun_k) <= set(ad_parcalari(baslik))
+
+
+def benzer_kayitlar(haber, kayitlar, oyun=""):
+    """Yeni haberle aynı olayı anlatıyor olabilecek son yayınlanmış haberleri bulur.
+    Bu sadece bir ön eleme; kesin kararı yapay zekâ verir."""
+    yeni = kelimeler(haber["baslik"] + " " + haber.get("ozet", "")[:300])
+    adaylar = []
+    for k in kayitlar:
+        eski = set(k.get("kelimeler") or kelimeler(k.get("kaynak_baslik", "")))
+        ortak = len(yeni & eski)
+        oran = ortak / min(len(yeni), len(eski)) if yeni and eski else 0.0
+        oyun_tutar = bool(oyun) and (k.get("oyun") == etiket_anahtari(oyun) or ayni_oyun(oyun, k["baslik"]))
+        if (ortak >= 3 and oran >= 0.3) or oyun_tutar:
+            adaylar.append((oran + (1 if oyun_tutar else 0), k))
+    adaylar.sort(key=lambda x: -x[0])
+    return [k for _, k in adaylar[:8]]
 
 
 # ------------------------------------------------------------------
@@ -449,6 +480,55 @@ def karar_araci():
                          "etiketler", "baslik", "ozet", "paragraflar"],
         },
     }
+
+
+def ayni_olay_mi(istemci, haber, adaylar):
+    """Yeni haberi, benzer olabilecek birkaç eski haberle tek tek karşılaştırır.
+    80 başlıklık uzun liste yerine kısa ve odaklı bir soru sorulduğu için
+    farklı kaynakların aynı haberi çok daha güvenilir yakalanır."""
+    if not adaylar:
+        return None
+    satirlar = []
+    for i, k in enumerate(adaylar, 1):
+        ek = f"  (kaynak başlığı: {k['kaynak_baslik']})" if k.get("kaynak_baslik") else ""
+        satirlar.append(f"{i}. {k['baslik']}{ek}")
+    soru = (
+        f"YENİ HABER\nBaşlık: {haber['baslik']}\nÖzet: {haber.get('ozet', '')[:600]}\n\n"
+        "SİTEDE DAHA ÖNCE YAYINLANAN HABERLER\n" + "\n".join(satirlar)
+    )
+    sistem = (
+        "Bir oyun haberleri sitesinde aynı haberin iki kez yayınlanmasını engelliyorsun. "
+        "Yeni haber, listedeki haberlerden biriyle AYNI OLAYI mı anlatıyor?\n"
+        "- Aynı olay: aynı duyuru, aynı gelişme, aynı kişi/olay. Farklı site, farklı başlık, farklı dil, "
+        "farklı ayrıntı ya da farklı açı olsa bile AYNI olaydır.\n"
+        "- Farklı olay: aynı oyunla ilgili ama başka bir gelişme (ör. biri fragman, diğeri çıkış tarihi; "
+        "biri güncelleme, diğeri satış rakamı).\n"
+        "Emin değilsen ve iki haber aynı kişiyi/olayı anlatıyorsa aynı say."
+    )
+    arac = {
+        "name": "karsilastirma",
+        "description": "Karşılaştırma sonucunu kaydeder.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "ayni_olay": {"type": "boolean"},
+                "numara": {"type": "integer", "description": "Aynı olaysa listedeki numarası, değilse 0"},
+            },
+            "required": ["ayni_olay", "numara"],
+        },
+    }
+    yanit = istemci.messages.create(
+        model=ayarlar.MODEL, max_tokens=200, system=sistem,
+        tools=[arac], tool_choice={"type": "tool", "name": "karsilastirma"},
+        messages=[{"role": "user", "content": soru}],
+    )
+    sonuc = next((b.input for b in yanit.content if getattr(b, "type", "") == "tool_use"), None)
+    if not isinstance(sonuc, dict) or not sonuc.get("ayni_olay"):
+        return None
+    try:
+        return adaylar[int(sonuc.get("numara", 1)) - 1]
+    except (TypeError, ValueError, IndexError):
+        return adaylar[0]
 
 
 def claude_degerlendir(istemci, haber, govde, son_basliklar):
@@ -741,7 +821,18 @@ def calistir(deneme=False):
         if gonderilen >= hedef or denenen >= en_fazla_deneme:
             break
         denenen += 1
-        son_basliklar = [b["baslik"] for b in durum["yayinlanan_basliklar"]]
+        kayitlar = durum["yayinlanan_basliklar"]
+        son_basliklar = [b["baslik"] for b in kayitlar[-60:]]
+        bakilanlar = benzer_kayitlar(h, kayitlar)
+        try:
+            eslesen = ayni_olay_mi(istemci, h, bakilanlar)
+        except Exception as e:
+            eslesen = None
+            log(f"  ! Tekrar kontrolü yapılamadı: {type(e).__name__}: {str(e)[:100]}")
+        if eslesen:
+            durum["linkler"][h["anahtar"]] = time.time()
+            log(f"  - Tekrar ({h['kaynak']}): {h['baslik'][:60]}  = {eslesen['baslik'][:60]}")
+            continue
         govde, sayfa_gorsel = makale_oku(h["link"])
         rss_gorsel = h.get("rss_gorsel", "")
         gorsel_adresi = sayfa_gorsel or rss_gorsel
@@ -766,6 +857,17 @@ def calistir(deneme=False):
             continue
         if sonuc.get("tekrar"):
             log(f"  - Tekrar: {h['baslik'][:70]}")
+            continue
+        # Aynı oyunla ilgili son haberlerle bir kez daha, bu sefer oyun adına göre karşılaştır
+        oyun_kayitlari = [k for k in benzer_kayitlar(h, kayitlar, sonuc.get("oyun_adi", ""))
+                          if k not in bakilanlar]
+        try:
+            eslesen = ayni_olay_mi(istemci, h, oyun_kayitlari)
+        except Exception as e:
+            eslesen = None
+            log(f"  ! Tekrar kontrolü yapılamadı: {type(e).__name__}: {str(e)[:100]}")
+        if eslesen:
+            log(f"  - Tekrar ({h['kaynak']}): {h['baslik'][:60]}  = {eslesen['baslik'][:60]}")
             continue
         if sonuc["onem"] < ayarlar.MIN_ONEM:
             log(f"  - Önemsiz ({sonuc['onem']}/5): {h['baslik'][:70]}")
@@ -804,7 +906,13 @@ def calistir(deneme=False):
                 durum["linkler"].pop(h["anahtar"], None)  # sonraki çalışmada tekrar dene
                 continue
 
-        durum["yayinlanan_basliklar"].append({"baslik": sonuc["baslik"], "zaman": time.time()})
+        durum["yayinlanan_basliklar"].append({
+            "baslik": sonuc["baslik"],
+            "zaman": time.time(),
+            "kaynak_baslik": h["baslik"],
+            "oyun": etiket_anahtari(sonuc.get("oyun_adi", "")),
+            "kelimeler": sorted(kelimeler(h["baslik"] + " " + h.get("ozet", "")[:300])),
+        })
         gonderilen += 1
 
     if not deneme:
