@@ -175,6 +175,7 @@
   "84c166841dfa0437": 1796568754.54713,
   "850b56484390dd67": 1796568741.219637,
   "85fd0745d5934131": 1796575843.1992154,
+  "8769c60b9de3808a": 1796605977.5372643,
   "88cda9d5022e9aa4": 1796487975.9956417,
   "8919aaf3eab74f20": 1796475217.379107,
   "893133093efff582": 1796404217.1926494,
@@ -182,6 +183,7 @@
   "8c5f8cf070674278": 1796475239.5051038,
   "8d79b2f0b243cfb0": 1796392873.8473902,
   "901e55969e94405d": 1796421244.690929,
+  "904991d770edb525": 1796605989.4617145,
   "90ea3f8834675dc0": 1796479913.9517605,
   "918e557ccdce9462": 1796425102.2035804,
   "92107c2fd2c72958": 1796502345.2276564,
@@ -320,10 +322,6 @@
   "ffdaae1256107a6f": 1796421265.4638746
  },
  "yayinlanan_basliklar": [
-  {
-   "baslik": "EA: Marvel's Iron Man'in fiziksel sürümü gerçek disk içerecek",
-   "zaman": 1796404163.0310223
-  },
   {
    "baslik": "Alien Trilogy'nin Definitive Edition sürümü 2027'de çıkacak",
    "zaman": 1796404195.9865983
@@ -639,6 +637,10 @@
   {
    "baslik": "Bethesda, kanser hastası bir hayranı The Elder Scrolls 6'nın erken sürümüne davet etti",
    "zaman": 1796600808.741803
+  },
+  {
+   "baslik": "Fire Emblem: Fortune's Weave'in ikinci DLC dalgası 16 Aralık'ta çıkıyor",
+   "zaman": 1796605984.6038551
   }
  ]
 }
