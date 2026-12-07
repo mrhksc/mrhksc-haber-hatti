@@ -161,6 +161,7 @@
   "72dcbe0952c464d9": 1796597375.9403422,
   "738b264c1a4f3581": 1796395701.4601152,
   "74e9c2ad86474ee0": 1796404201.3251605,
+  "7776f402eaaeb9a4": 1796622584.966551,
   "781ed75e6d48e787": 1796433855.9700994,
   "7925308aed09c504": 1796425017.8888478,
   "792ca2f20bd618ba": 1796545845.4007852,
@@ -267,6 +268,7 @@
   "d07d8783dea5f3d4": 1796586978.7139106,
   "d0b1015890a18fa4": 1796583175.1413238,
   "d0dee1cff5810d51": 1796404252.7973013,
+  "d274c9596d25f610": 1796622576.0444806,
   "d36d99d12b3b2603": 1796417694.2384932,
   "d3ab17e6088d84bf": 1796404237.8153691,
   "d44b1ba72082d7f8": 1796425037.2342222,
@@ -324,14 +326,6 @@
   "ffdaae1256107a6f": 1796421265.4638746
  },
  "yayinlanan_basliklar": [
-  {
-   "baslik": "AMD, Nvidia'nın DLSS 5'ine karşılık neural rendering üzerinde çalıştığını doğruladı",
-   "zaman": 1796404236.0836046
-  },
-  {
-   "baslik": "Marvel's Wolverine'e yeni kostüm, Nightmare Trials ve permadeath modu geldi",
-   "zaman": 1796404258.5395124
-  },
   {
    "baslik": "Prison Architect 2 2027 ilkbaharında çıkıyor, geliştiricisi yine değişti",
    "zaman": 1796404277.7186592
@@ -643,6 +637,14 @@
   {
    "baslik": "Arkham Horror: The Card Game'in dijital sürümü 2027'de geliyor",
    "zaman": 1796611288.042063
+  },
+  {
+   "baslik": "Fire Emblem: Fortune's Weave 1.2.0 güncellemesi ve Wave 2 DLC 16 Aralık'ta geliyor",
+   "zaman": 1796622580.0105228
+  },
+  {
+   "baslik": "Halo'nun yaratıcı ortaklarından Marcus Lehto, Methodical Games'e yardım etmeye açık",
+   "zaman": 1796622589.934471
   }
  ]
 }
