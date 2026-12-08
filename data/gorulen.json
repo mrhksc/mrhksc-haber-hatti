@@ -15,6 +15,7 @@
   "059e4daca3d48292": 1796433883.693794,
   "0604077f6ab5e316": 1796684880.9428291,
   "06104f994844eb45": 1796692598.0071108,
+  "06c972534d4ae5ab": 1796697718.3211699,
   "0735a4c8f6139db5": 1796475242.1158626,
   "073ea5876a9134e9": 1796525650.5937579,
   "07ed0cc26c501762": 1796392873.8473902,
@@ -66,6 +67,7 @@
   "1ac74ff4519ad315": 1796468275.9643033,
   "1b2ceca4da15f180": 1796425064.138274,
   "1c4d1b71c780f254": 1796597357.98257,
+  "1c6bd4743ef06511": 1796697709.7324858,
   "1c779bb9913303ca": 1796395672.3335238,
   "1d1ab668cd6aea98": 1796413434.2864492,
   "1eb3129fab870888": 1796433942.3414218,
@@ -470,6 +472,7 @@
   "ee73d6aaa6e87b3c": 1796413521.8949368,
   "ee7d590004aafa69": 1796654823.2815626,
   "ef431b816d8c17ea": 1796400370.7312934,
+  "ef79510b03ece476": 1796697699.3942938,
   "ef7f1e1fb4965ed6": 1796640616.7820225,
   "efc0a7853479798c": 1796433871.7925353,
   "efc12cd21c68a013": 1796417688.595403,
@@ -510,26 +513,6 @@
   "ffdaae1256107a6f": 1796421265.4638746
  },
  "yayinlanan_basliklar": [
-  {
-   "baslik": "Pokémon Winds & Waves'in yeni starter peluşları tanıtıldı, 2027'de geliyor",
-   "zaman": 1796433867.2487836
-  },
-  {
-   "baslik": "GTA 6'da Brian'ı seslendiren Stephen Root 15.000 satır ADR kaydetti",
-   "zaman": 1796433892.2033155
-  },
-  {
-   "baslik": "Rockstar: GTA 6'da gerçekçilik, oyuncuya katkı sağlamadığı yerde duruyor",
-   "zaman": 1796433911.0558121
-  },
-  {
-   "baslik": "Octopath Traveler 0'a yeni süper boss ve tavernaya yeni karakterler geldi",
-   "zaman": 1796433936.4063618
-  },
-  {
-   "baslik": "Final Fantasy XIV'ün Evercold benchmark aracı 7 Aralık'ta çıkıyor",
-   "zaman": 1796433952.5465093
-  },
   {
    "baslik": "Power Rangers: Battle for the Grid dijital mağazalardan kaldırılıyor",
    "zaman": 1796452091.3637187
@@ -1923,6 +1906,94 @@
    ],
    "oyun": "grand theft auto vi",
    "zaman": 1796692602.4806938
+  },
+  {
+   "baslik": "Ananta 15 Ocak 2027'de PS5'e geliyor, yeni oynanış fragmanı yayında",
+   "kaynak_baslik": "Ananta launches on PS5 January 15, 2027, new gameplay revealed",
+   "kelimeler": [
+    "2027",
+    "activities",
+    "ananta",
+    "arts",
+    "brand",
+    "city",
+    "excited",
+    "experience",
+    "female",
+    "game",
+    "gameplay",
+    "highlighting",
+    "introduce",
+    "january",
+    "launches",
+    "martial",
+    "open",
+    "player",
+    "playstation",
+    "protagonist",
+    "ps5",
+    "revealed",
+    "rpg",
+    "share",
+    "showcase",
+    "single",
+    "system",
+    "today",
+    "trailer",
+    "unveil",
+    "urban",
+    "world",
+    "zhaozhao"
+   ],
+   "oyun": "ananta",
+   "zaman": 1796697704.5502832
+  },
+  {
+   "baslik": "Ananta'nın PS5 oynanış videosu açık dünyanın genişliğini gösteriyor",
+   "kaynak_baslik": "After GTA 6, Ananta Reveals Enormous Open World in 8 Minutes of PS5 Gameplay",
+   "kelimeler": [
+    "15th",
+    "ago",
+    "ananta",
+    "article",
+    "available",
+    "but",
+    "calendars",
+    "completely",
+    "different",
+    "enormous",
+    "fans",
+    "full",
+    "gameplay",
+    "gta",
+    "having",
+    "january",
+    "life",
+    "literally",
+    "mark",
+    "minutes",
+    "open",
+    "order",
+    "outing",
+    "packs",
+    "pre",
+    "ps5",
+    "read",
+    "reveals",
+    "right",
+    "sandbox",
+    "set",
+    "standard",
+    "store",
+    "time",
+    "today",
+    "type",
+    "urban",
+    "weeks",
+    "world"
+   ],
+   "oyun": "ananta",
+   "zaman": 1796697714.365225
   }
  ]
 }
