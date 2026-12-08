@@ -6,6 +6,7 @@
   "0167edc18f7b3e94": 1796649722.4985697,
   "0181135bfbe88063": 1796404151.5843885,
   "019fba21d46b3239": 1796660041.2734554,
+  "0255c0896d1d4411": 1796688136.362482,
   "02bd1a607767d5f3": 1796568752.5048664,
   "03d0766baadcadd2": 1796668515.9617178,
   "04aa44877821006c": 1796421249.4337683,
@@ -336,8 +337,10 @@
   "af287e4519484de2": 1796684878.9760094,
   "af2c5a98ab0c3b06": 1796664894.7103424,
   "af682dcba312ace2": 1796635983.9499295,
+  "afc1607e1d218c16": 1796688130.420834,
   "afc4267a2f4b2253": 1796487970.7140288,
   "b1c42a888f9a24fa": 1796680944.3671806,
+  "b234b9eed4a96248": 1796688128.6693828,
   "b30141e1032bb12c": 1796499189.41996,
   "b315b84e799e2a27": 1796424997.4867246,
   "b357b5371c5b1b27": 1796668498.7261236,
@@ -497,22 +500,6 @@
   "ffdaae1256107a6f": 1796421265.4638746
  },
  "yayinlanan_basliklar": [
-  {
-   "baslik": "Star Wars: The Old Republic'e 8.0 güncellemesi 15 Aralık'ta geliyor",
-   "zaman": 1796428605.2426174
-  },
-  {
-   "baslik": "Twitch'in yeni CEO'su Stephen Gillett'in siyasi bağışları tartışma yarattı",
-   "zaman": 1796428624.546588
-  },
-  {
-   "baslik": "Overwatch'ın yeni kahramanı Hudson'ın fragmanında gizemli bir karakter var",
-   "zaman": 1796428648.1654723
-  },
-  {
-   "baslik": "WoW: Forever'a korsan temalı yeni 10 kişilik raid geliyor",
-   "zaman": 1796428688.65317
-  },
   {
    "baslik": "Pokémon Winds & Waves'in yeni starter peluşları tanıtıldı, 2027'de geliyor",
    "zaman": 1796433867.2487836
@@ -1871,6 +1858,32 @@
    ],
    "oyun": "war thunder",
    "zaman": 1796684873.4964755
+  },
+  {
+   "baslik": "GTA 6 hayranları şarkının içinde gizemli bir mesaj buldu",
+   "kaynak_baslik": "GTA 6 Fans Discover Eerie Cryptic Message Hidden Inside of a New Song",
+   "kelimeler": [
+    "creepy",
+    "cryptic",
+    "discover",
+    "discovered",
+    "eerie",
+    "fans",
+    "gta",
+    "hidden",
+    "includes",
+    "inside",
+    "larger",
+    "lead",
+    "leonida",
+    "may",
+    "message",
+    "mystery",
+    "song",
+    "which"
+   ],
+   "oyun": "grand theft auto vi",
+   "zaman": 1796688145.0518014
   }
  ]
 }
