@@ -284,6 +284,7 @@
   "85fd0745d5934131": 1796575843.1992154,
   "8769c60b9de3808a": 1796605977.5372643,
   "881feb7fecbcd469": 1796644872.9791718,
+  "88b35cb14ddb46ca": 1796716749.9142632,
   "88cda9d5022e9aa4": 1796487975.9956417,
   "890c2123cf62acc0": 1796668446.9188104,
   "891483b70eb26165": 1796668460.286501,
@@ -373,6 +374,7 @@
   "b55041bdf276bfcb": 1796692608.1569996,
   "b55b6aae7192c475": 1796649727.7819939,
   "b5667163aa2d0de5": 1796644917.5735862,
+  "b64cf228195abd6f": 1796716745.7031848,
   "b6aed646f6482ac5": 1796644833.810517,
   "b6bf9489fbae7bd0": 1796460834.6521218,
   "b73d2e46d2701343": 1796654852.0374064,
@@ -527,10 +529,6 @@
   "ffdaae1256107a6f": 1796421265.4638746
  },
  "yayinlanan_basliklar": [
-  {
-   "baslik": "Power Rangers: Battle for the Grid dijital mağazalardan kaldırılıyor",
-   "zaman": 1796452091.3637187
-  },
   {
    "baslik": "GTA 6 geliştiricileri Chapter 1'deki sakin bir görevden endişelenmiş",
    "zaman": 1796475223.2245655
@@ -2079,6 +2077,24 @@
    ],
    "oyun": "playstation portal",
    "zaman": 1796702839.6048899
+  },
+  {
+   "baslik": "Back 4 Blood 2 için Steam'de kapalı beta sayfası göründü",
+   "kaynak_baslik": "Back 4 Blood 2 Closed Beta Test appears on SteamDB",
+   "kelimeler": [
+    "appears",
+    "back",
+    "been",
+    "beta",
+    "blood",
+    "closed",
+    "page",
+    "registered",
+    "steamdb",
+    "test"
+   ],
+   "oyun": "back 4 blood 2",
+   "zaman": 1796716759.560246
   }
  ]
 }
