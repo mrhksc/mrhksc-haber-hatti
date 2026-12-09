@@ -293,6 +293,7 @@
   "5e73c4fb67ae4fcd": 1796659933.880115,
   "5ee60512fbdab810": 1796684887.3744023,
   "5eef09f1517bd7d2": 1796479920.8947701,
+  "5f478c58d74d4e9e": 1796790827.3585129,
   "5f933d866366d4ed": 1796767167.382547,
   "601a2c774ed96c50": 1796739770.3353124,
   "6047f89b58058d6a": 1796677242.1075037,
@@ -308,6 +309,7 @@
   "6355eb9879490fad": 1796702823.8006854,
   "6388695f36d926e7": 1796684857.662953,
   "641a57a52abef659": 1796616887.525012,
+  "64678269796fffca": 1796790813.9607878,
   "65a489f1abdd401a": 1796744322.9609838,
   "65a9645a7391f4f3": 1796733898.6678267,
   "65aff79981ffe4cc": 1796400320.023138,
@@ -654,6 +656,7 @@
   "df0b52b4ab7561be": 1796433965.80263,
   "df37bb0924983467": 1796468269.3728824,
   "dfe1f7980169d491": 1796770929.3877716,
+  "e187033b52f1a96e": 1796790825.3291812,
   "e198fe5c6ed60a25": 1796754305.2829456,
   "e19bfef170656aa7": 1796754367.7802267,
   "e1a78b25f341a829": 1796684841.0604637,
@@ -752,10 +755,6 @@
   "ffdaae1256107a6f": 1796421265.4638746
  },
  "yayinlanan_basliklar": [
-  {
-   "baslik": "Stardew Valley oyuncuları 1.7 güncellemesinde JojaMart rotasının genişleyeceğini düşünüyor",
-   "zaman": 1796525662.2231083
-  },
   {
    "baslik": "Mouse: P.I. For Hire'a The Invincible Trio DLC'si geliyor, çıkış 10 Şubat 2027",
    "zaman": 1796536945.6431234
@@ -3833,6 +3832,38 @@
    ],
    "oyun": "xplorite",
    "zaman": 1796784472.5875032
+  },
+  {
+   "baslik": "Switch 2'nin NDSR yükseltme teknolojisi ayrıntılarıyla ortaya çıktı",
+   "kaynak_baslik": "New Report Sheds Light On Nintendo's 'NDSR' Upscaler For Switch 2",
+   "kelimeler": [
+    "article",
+    "com",
+    "dataminer",
+    "developer",
+    "full",
+    "games",
+    "here",
+    "house",
+    "light",
+    "ndsr",
+    "nintendo",
+    "nintendolife",
+    "oatmealdome",
+    "read",
+    "report",
+    "seemingly",
+    "shed",
+    "sheds",
+    "software",
+    "switch",
+    "technology",
+    "upscaler",
+    "upscaling",
+    "utilising"
+   ],
+   "oyun": "nintendo switch 2",
+   "zaman": 1796790823.8509452
   }
  ]
 }
