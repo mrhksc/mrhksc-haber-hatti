@@ -376,6 +376,7 @@
   "75d7376e2320a30c": 1796649673.7628348,
   "7601caf5f758e28a": 1796763509.103929,
   "76425c1f1fdcf47e": 1796733902.6010306,
+  "764847a09b02a841": 1796805588.3085153,
   "76a92287a016ad33": 1796677253.6366498,
   "772b39eceb2224e0": 1796702851.9768875,
   "7776f402eaaeb9a4": 1796622584.966551,
@@ -665,6 +666,7 @@
   "e1c56802476ec74a": 1796763529.7727396,
   "e1d6aad454d1cee5": 1796774576.2873302,
   "e2195b05cacbbaef": 1796417648.464659,
+  "e279572e3c81fa0b": 1796805589.5064504,
   "e303b3d8ecc2d82e": 1796767201.8474212,
   "e35ccec516ad111f": 1796726180.6110883,
   "e39f00b6dda578ee": 1796767230.707533,
@@ -737,6 +739,7 @@
   "f80c7d8deed087de": 1796522000.1803033,
   "f8379d7aed8f9bd8": 1796644888.0470114,
   "f9abddaea66a6402": 1796428637.9062183,
+  "fa4aeeae0b06931e": 1796805577.865642,
   "fa9f963d8dd3850e": 1796750037.064631,
   "fae5af9072d80ba4": 1796674003.4731753,
   "fb085c3f45bfe3ad": 1796774574.5326312,
@@ -756,10 +759,6 @@
   "ffdaae1256107a6f": 1796421265.4638746
  },
  "yayinlanan_basliklar": [
-  {
-   "baslik": "Resident Evil Veronica, The Game Awards'ta yer alacak",
-   "zaman": 1796541178.1280968
-  },
   {
    "baslik": "Ninja düzenli yayınlara ara veriyor, kızına daha fazla zaman ayıracak",
    "zaman": 1796553013.676794
@@ -3861,6 +3860,50 @@
    ],
    "oyun": "nintendo switch 2",
    "zaman": 1796790823.8509452
+  },
+  {
+   "baslik": "Minecraft'ın Deep Freeze güncellemesi Switch 2'ye özel yenilikler getiriyor",
+   "kaynak_baslik": "Minecraft's 'Deep Freeze' Content Drop Adds Two Welcome Updates On Switch 2",
+   "kelimeler": [
+    "adds",
+    "behind",
+    "biome",
+    "blocksets",
+    "calcite",
+    "caves",
+    "content",
+    "crafting",
+    "data",
+    "deep",
+    "drop",
+    "freeze",
+    "frostbites",
+    "frozen",
+    "holiday",
+    "ice",
+    "increased",
+    "minecraft",
+    "mode",
+    "mouse",
+    "released",
+    "season",
+    "snow",
+    "storage",
+    "survival",
+    "switch",
+    "team",
+    "title",
+    "two",
+    "underway",
+    "updates",
+    "variant",
+    "week",
+    "welcome",
+    "world",
+    "zombie"
+   ],
+   "oyun": "minecraft",
+   "zaman": 1796805583.5087218
   }
  ]
 }
