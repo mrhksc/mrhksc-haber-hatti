@@ -518,21 +518,33 @@ def ayni_olay_mi(istemci, haber, adaylar):
     if not adaylar:
         return None
     satirlar = []
+    simdi = time.time()
     for i, k in enumerate(adaylar, 1):
-        ek = f"  (kaynak başlığı: {k['kaynak_baslik']})" if k.get("kaynak_baslik") else ""
-        satirlar.append(f"{i}. {k['baslik']}{ek}")
+        saat = max(0, int((simdi - k.get("zaman", simdi)) / 3600))
+        satir = f"{i}. {k['baslik']}  ({saat} saat önce yayınlandı)"
+        if k.get("kaynak_baslik"):
+            satir += f"\n   Kaynak başlığı: {k['kaynak_baslik']}"
+        if k.get("ozet"):
+            satir += f"\n   Özet: {k['ozet']}"
+        satirlar.append(satir)
     soru = (
         f"YENİ HABER\nBaşlık: {haber['baslik']}\nÖzet: {haber.get('ozet', '')[:600]}\n\n"
         "SİTEDE DAHA ÖNCE YAYINLANAN HABERLER\n" + "\n".join(satirlar)
     )
     sistem = (
         "Bir oyun haberleri sitesinde aynı haberin iki kez yayınlanmasını engelliyorsun. "
-        "Yeni haber, listedeki haberlerden biriyle AYNI OLAYI mı anlatıyor?\n"
-        "- Aynı olay: aynı duyuru, aynı gelişme, aynı kişi/olay. Farklı site, farklı başlık, farklı dil, "
-        "farklı ayrıntı ya da farklı açı olsa bile AYNI olaydır.\n"
-        "- Farklı olay: aynı oyunla ilgili ama başka bir gelişme (ör. biri fragman, diğeri çıkış tarihi; "
-        "biri güncelleme, diğeri satış rakamı).\n"
-        "Emin değilsen ve iki haber aynı kişiyi/olayı anlatıyorsa aynı say."
+        "Okuyucu, yeni haberi okuduğunda 'bunu zaten okudum' der mi? Diyorsa AYNI haberdir.\n"
+        "AYNI sayılanlar:\n"
+        "- Aynı duyuru, aynı yama/güncelleme, aynı etkinlik, aynı sızıntı, aynı açıklama; "
+        "farklı site, farklı başlık, farklı ayrıntı ya da farklı açı olsa bile.\n"
+        "- Aynı gün ya da birkaç gün içinde aynı oyunun aynı gelişmesi için çıkan ikinci haber "
+        "(ör. bir oyunun duyurusu ile aynı gece çıkan 'çıkış penceresi 2027' haberi; bir yamanın "
+        "PS5 iyileştirmesini anlatan haber ile aynı yamanın Steam demosunu anlatan haber).\n"
+        "- Bir etkinliğin yayın saati, izleme yerleri ve beklentileri hakkındaki ikinci ön haber.\n"
+        "FARKLI sayılanlar:\n"
+        "- Gerçekten YENİ bir gelişme: önce söylenti sonra resmi duyuru; önce duyuru, haftalar sonra "
+        "çıkış tarihi; aynı röportajdan tamamen farklı bir konu.\n"
+        "Emin değilsen AYNI say: aynı haberi iki kez yayınlamak, bir haberi kaçırmaktan daha kötü."
     )
     arac = {
         "name": "karsilastirma",
@@ -974,6 +986,7 @@ def calistir(deneme=False):
             "baslik": sonuc["baslik"],
             "zaman": time.time(),
             "kaynak_baslik": h["baslik"],
+            "ozet": sonuc.get("ozet", "")[:220],
             "oyun": etiket_anahtari(sonuc.get("oyun_adi", "")),
             "kelimeler": sorted(kelimeler(h["baslik"] + " " + h.get("ozet", "")[:300])),
         })
