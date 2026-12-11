@@ -383,6 +383,7 @@ def sistem_metni(son_basliklar):
         "- Oyun incelemeleri: " + ("KABUL" if k.get("inceleme") else "RED"),
     ]
     basliklar = "\n".join(f"- {b}" for b in son_basliklar) or "- (henüz yok)"
+    etkinlik_satirlari = "\n".join(f"  - {ad}: {aciklama}" for ad, aciklama in etkinlikler().items())
     return f"""Sen mrhksc.com adlı Türkçe oyun haberleri sitesinin editörüsün.
 Sana yabancı bir oyun sitesinden bir haber verilecek. İki iş yapacaksın: karar ver ve haberi Türkçe yaz.
 
@@ -415,6 +416,12 @@ HABER TÜRÜ (tek bir tür seç)
 - Söylenti: sızıntı, iddia, doğrulanmamış bilgi.
 - Haber: yukarıdakilerin hiçbirine uymuyorsa.
 
+ETKİNLİK
+- "etkinlik": haber aşağıdaki etkinliklerden birinde duyurulduysa, gösterildiyse ya da doğrudan o etkinlikle
+  ilgiliyse (ödüller, yayın saati, beklentiler) etkinliğin adını yaz. Değilse boş bırak.
+- Sadece metinde etkinlik açıkça geçiyorsa seç; tahmin etme.
+{etkinlik_satirlari}
+
 OYUN ADI
 - "oyun_adi": haberin konusu olan oyunun kısa ve resmi adı (ör. "Final Fantasy XIV", "Grand Theft Auto VI").
   Alt başlık çok uzunsa kısalt (ör. "Power Rangers: Battle for the Grid" kalabilir, ama 40 karakteri geçmesin).
@@ -442,6 +449,26 @@ Haber reddedilecekse (oyun_haberi false veya tekrar true) baslik, ozet ve paragr
 
 def haber_turleri():
     return getattr(ayarlar, "HABER_TURLERI", None) or {"Haber": "#B5B1A7"}
+
+
+# Etkinlik rozetleri. ayarlar.py'de ETKINLIKLER tanımlanırsa o kullanılır.
+# Adlar temadaki renk listesiyle aynı olmalı (mrhksc_etkinlik_renkleri).
+VARSAYILAN_ETKINLIKLER = {
+    "The Game Awards": "Aralık ayındaki ödül töreni ve orada gösterilen duyurular/fragmanlar",
+    "Summer Game Fest": "Haziran'daki Summer Game Fest canlı yayını",
+    "Gamescom": "Gamescom fuarı ve Opening Night Live",
+    "Tokyo Game Show": "Tokyo Game Show fuarı",
+    "State of Play": "Sony'nin State of Play yayını",
+    "PlayStation Showcase": "Sony'nin PlayStation Showcase yayını",
+    "Xbox Games Showcase": "Microsoft'un Haziran'daki Xbox Games Showcase yayını",
+    "Xbox Developer Direct": "Microsoft'un Developer Direct yayını",
+    "Nintendo Direct": "Nintendo Direct ve Nintendo'nun tüm Direct yayınları (Partner Showcase, Indie World dahil)",
+    "PC Gaming Show": "PC Gaming Show yayını",
+}
+
+
+def etkinlikler():
+    return getattr(ayarlar, "ETKINLIKLER", None) or VARSAYILAN_ETKINLIKLER
 
 
 def kategori_rengi(kategori):
@@ -475,6 +502,8 @@ def karar_araci():
                 "baslik": {"type": "string", "description": "Türkçe başlık, en fazla 90 karakter"},
                 "ozet": {"type": "string", "description": "1-2 cümlelik Türkçe özet, en fazla 220 karakter"},
                 "paragraflar": {"type": "array", "items": {"type": "string"}, "description": "2-4 kısa Türkçe paragraf"},
+                "etkinlik": {"type": "string", "enum": [""] + list(etkinlikler()),
+                             "description": "Haber bu etkinliklerden birinde duyurulduysa onun adı, değilse boş"},
             },
             "required": ["oyun_haberi", "tekrar", "onem", "neden", "kategori", "tur", "oyun_adi",
                          "etiketler", "baslik", "ozet", "paragraflar"],
@@ -561,6 +590,8 @@ def claude_degerlendir(istemci, haber, govde, son_basliklar):
         etiketler = sonuc.get("etiketler") or []
         sonuc["oyun_adi"] = str(etiketler[0]) if etiketler else ""
     sonuc["etiketler"] = metin_listesi(sonuc.get("etiketler"))[:4]
+    if sonuc.get("etkinlik") not in etkinlikler():
+        sonuc["etkinlik"] = ""
     sonuc["paragraflar"] = metin_listesi(sonuc.get("paragraflar"), paragraf=True)
     try:
         sonuc["onem"] = int(sonuc.get("onem", 0))
@@ -720,6 +751,35 @@ class WordPress:
             log(f"    (kapak oluşturulamadı: {str(e)[:100]})")
             return None
 
+    def etkinlik_id(self, ad):
+        """Temadaki 'Etkinlik' alanında bu adın numarasını bulur, yoksa oluşturur.
+        Tema bu alanı henüz tanımıyorsa (eski tema) None döner ve haber rozetsiz gönderilir."""
+        if not ad or getattr(self, "etkinlik_yok", False):
+            return None
+        onbellek = self.__dict__.setdefault("etkinlik_onbellek", {})
+        if ad in onbellek:
+            return onbellek[ad]
+        try:
+            for e in self._istek("GET", "/etkinlik", params={"slug": etiket_slug(ad)}):
+                onbellek[ad] = e["id"]
+                return e["id"]
+            try:
+                yeni = self._istek("POST", "/etkinlik", json={"name": ad})
+                onbellek[ad] = yeni["id"]
+            except RuntimeError as hata:
+                eslesme = re.search(r'"term_id"\s*:\s*(\d+)', str(hata))
+                if not eslesme:
+                    raise
+                onbellek[ad] = int(eslesme.group(1))
+            return onbellek[ad]
+        except RuntimeError as hata:
+            if "404" in str(hata):
+                self.etkinlik_yok = True
+                log("  ! Temada 'Etkinlik' alanı yok; etkinlik rozeti için temayı güncelleyin.")
+            else:
+                log(f"  ! Etkinlik rozeti eklenemedi: {str(hata)[:120]}")
+            return None
+
     def yazi_gonder(self, haber, sonuc, medya_id=None):
         icerik = "\n".join(f"<p>{html.escape(p)}</p>" for p in sonuc["paragraflar"])
         icerik += (
@@ -751,6 +811,9 @@ class WordPress:
         }
         if medya_id:
             veri["featured_media"] = medya_id
+        etkinlik_no = self.etkinlik_id(sonuc.get("etkinlik", ""))
+        if etkinlik_no:
+            veri["etkinlik"] = [etkinlik_no]
         try:
             return self._istek("POST", "/posts", json=veri)
         except RuntimeError as e:
@@ -878,7 +941,7 @@ def calistir(deneme=False):
             continue
 
         if deneme:
-            log(f"\n  + [{sonuc['kategori']} · {sonuc['tur']}] ({sonuc['onem']}/5) {sonuc['baslik']}")
+            log(f"\n  + [{sonuc['kategori']} · {sonuc['tur']}{' · ' + sonuc['etkinlik'] if sonuc.get('etkinlik') else ''}] ({sonuc['onem']}/5) {sonuc['baslik']}")
             log(f"    Özet: {sonuc['ozet']}")
             for p in sonuc["paragraflar"]:
                 log(f"    {p}")
@@ -898,7 +961,8 @@ def calistir(deneme=False):
             try:
                 yazi = wp.yazi_gonder(h, sonuc, medya_id)
                 gorsel_notu = "görselli" if medya_id else "görselsiz"
-                log(f"  + Gönderildi ({yazi.get('status')}, {gorsel_notu}): [{sonuc['kategori']} · {sonuc['tur']}] {sonuc['baslik']}")
+                etkinlik_notu = f" · {sonuc['etkinlik']}" if sonuc.get("etkinlik") else ""
+                log(f"  + Gönderildi ({yazi.get('status')}, {gorsel_notu}): [{sonuc['kategori']} · {sonuc['tur']}{etkinlik_notu}] {sonuc['baslik']}")
             except Exception as e:
                 log(f"  ! WordPress hatası: {e}")
                 if medya_id:
