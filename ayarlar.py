@@ -11,7 +11,7 @@ sadece tırnak içindeki değerleri ve True/False ayarlarını değiştir.
 #   "draft"   = haberler TASLAK olarak düşer, sen onaylarsın (başlangıç için önerilen)
 #   "publish" = haberler doğrudan YAYINLANIR (tam otomatik)
 # ---------------------------------------------------------------
-YAYIN_DURUMU = "draft"
+YAYIN_DURUMU = "publish"
 
 # Her çalışmada (30 dakikada bir) en fazla kaç haber işlensin?
 # Düşük tutmak API maliyetini ve hata riskini azaltır.
