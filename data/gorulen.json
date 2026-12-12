@@ -311,6 +311,7 @@
   "35c7e212e00434a9": 1796744404.4170918,
   "35fe285985e01ff7": 1796892617.2895107,
   "36563cee4d04182c": 1796750096.444709,
+  "3685a2e2dccfcc74": 1797073611.6009195,
   "36dcd1df1fd6d4f4": 1796919533.1753557,
   "36e0dddee091e18f": 1796404239.3020017,
   "36fae2abb8e568f7": 1796989010.9930615,
@@ -793,6 +794,7 @@
   "89426dcfdfba2bd3": 1796994072.6825984,
   "894c7c66a7460dc3": 1796869642.4950264,
   "8a57029488653726": 1796692603.7930157,
+  "8a8bf13143ef7124": 1797073621.862314,
   "8a8d7979bcb9a800": 1797051667.1436925,
   "8ab5bc07565a2d95": 1796702794.3781166,
   "8b0143c36c920daf": 1796421267.1519866,
@@ -6562,6 +6564,24 @@
    "oyun": "injustice 3",
    "ozet": "NetherRealm Studios, Injustice 3'ün 27 Nisan 2027'de Switch 2 ve diğer platformlara çıkacağını açıkladı. Oyunun DLC ve kadro bilgileri de paylaşıldı.",
    "zaman": 1797063714.536509
+  },
+  {
+   "baslik": "007 First Light 5 milyon satışı geçti",
+   "kaynak_baslik": "007 First Light tops 5 million sales",
+   "kelimeler": [
+    "007",
+    "copies",
+    "light",
+    "million",
+    "read",
+    "sales",
+    "sold",
+    "than",
+    "tops"
+   ],
+   "oyun": "007 first light",
+   "ozet": "IO Interactive ve Amazon MGM Studios, 007 First Light'ın tüm platformlarda 5 milyon kopyanın üzerinde satıldığını duyurdu. Oyun, çıkışından bu yana stüdyonun en hızlı satan oyunu oldu.",
+   "zaman": 1797073618.9484005
   }
  ]
 }
