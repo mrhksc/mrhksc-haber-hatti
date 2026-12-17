@@ -920,6 +920,7 @@
   "6bef66cf2f56b118": 1796702828.913668,
   "6c06fb275c6b1079": 1796471672.032354,
   "6c43f1cfe873dba1": 1796664923.3552158,
+  "6c6cba1925e59f87": 1797484775.0904303,
   "6c745b245d28f9d1": 1796425026.5592058,
   "6c7be0ecaab71335": 1796919439.7948456,
   "6c9f7ed67c6cc72e": 1796433924.3679073,
@@ -2054,9 +2055,11 @@
   "f5d33a981625f505": 1797357551.6584036,
   "f611c04e4777b409": 1797088010.3949566,
   "f6388dd86160f657": 1797012236.6707883,
+  "f64be130ab1f0457": 1797484779.6928115,
   "f66b17ff48c21f7a": 1796913448.8785133,
   "f690869a66cd6c84": 1797173316.0197616,
   "f69531cf016798b1": 1797032356.563184,
+  "f6bb60e3eba69337": 1797484761.5404196,
   "f6fe18fdea28b040": 1796433955.9451325,
   "f716fb640c530cd6": 1797435768.697609,
   "f72526a0a8a172a3": 1796820071.603265,
@@ -6393,6 +6396,27 @@
    "oyun": "star wars: starfighter",
    "ozet": "Komedi oyuncusu Adam Scott, Star Wars: Starfighter'da bir droid karakterine ses verecek. Ryan Gosling de oyunda yer alacak.",
    "zaman": 1797471372.9972532
+  },
+  {
+   "baslik": "Trails in the Sky the 3rd ve Trails from Zero İçin Tam Remake Geliyor",
+   "kaynak_baslik": "The Legend of Heroes: Trails in the Sky the 3rd and The Legend of Heroes: Trails from Zero remakes announced",
+   "kelimeler": [
+    "3rd",
+    "announced",
+    "falcom",
+    "full",
+    "greenlit",
+    "heroes",
+    "legend",
+    "remakes",
+    "scale",
+    "sky",
+    "trails",
+    "zero"
+   ],
+   "oyun": "the legend of heroes: trails in the sky the 3rd",
+   "ozet": "Falcom, The Legend of Heroes: Trails in the Sky the 3rd ile Trails from Zero'nun tam kapsamlı remake'lerini duyurdu. Platform ve çıkış tarihi henüz açıklanmadı.",
+   "zaman": 1797484770.10658
   }
  ]
 }
