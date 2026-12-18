@@ -321,6 +321,7 @@
   "2052309c4cdce2f0": 1796525664.2129807,
   "2093b394e80c14bd": 1797391068.639984,
   "20a691689275b8d6": 1797286000.784962,
+  "20b7f1798ae63633": 1797587300.528809,
   "211e08c2808868a8": 1797471343.7859907,
   "2151785b10d51460": 1796861354.0049548,
   "2157b96270600839": 1797331622.2939658,
@@ -1414,6 +1415,7 @@
   "98855b60ca282217": 1797432732.2962556,
   "9896c0df6b72673f": 1797100249.9606092,
   "98e29714cc165ba8": 1797454110.568353,
+  "99463f618132ca48": 1797587310.1294231,
   "994b02707861241b": 1796597363.0747294,
   "99604de3826558a5": 1796395782.2333314,
   "9960b7afefd6147c": 1797460719.274891,
@@ -1747,6 +1749,7 @@
   "bd6265f5c0ed1f38": 1797178114.8500998,
   "bdf6ae6ab3ebf4e1": 1797281738.2302074,
   "bdf8c521a4e2b496": 1796409013.9535062,
+  "be08695f5396e66a": 1797587304.6171763,
   "be1477360cf30e8b": 1797540079.063353,
   "be24ffb969816965": 1796770953.5458822,
   "be45f218cea8598a": 1797533107.3741288,
@@ -6908,6 +6911,35 @@
    "oyun": "dave the diver",
    "ozet": "Dave the Diver, 2027 başında CurseForge ile birlikte geliştirilen resmi mod kitini alacak. Aynı dönemde Like a Dragon ve Godzilla DLC'leri 31 Aralık'ta kaldırılacak.",
    "zaman": 1797580949.1574314
+  },
+  {
+   "baslik": "Guild Wars 3'ün Dördüncü ve Son Oynanabilir Irkı Vahti Olarak Açıklandı",
+   "kaynak_baslik": "Guild Wars 3's fourth and final playable species has been revealed, and it's an entirely new addition to the series",
+   "kelimeler": [
+    "addition",
+    "been",
+    "build",
+    "coming",
+    "entirely",
+    "final",
+    "fourth",
+    "guild",
+    "launch",
+    "mmo",
+    "pick",
+    "playable",
+    "read",
+    "revealed",
+    "series",
+    "species",
+    "started",
+    "steam",
+    "upcoming",
+    "wars"
+   ],
+   "oyun": "guild wars 3",
+   "ozet": "ArenaNet, Guild Wars 3'ün lansmanda sunulacak dördüncü ve son oynanabilir ırkı Vahti'yi bir YouTube videosuyla duyurdu. Vahti, Orr'daki büyülü ruhların soyundan geliyor.",
+   "zaman": 1797587315.7850206
   }
  ]
 }
