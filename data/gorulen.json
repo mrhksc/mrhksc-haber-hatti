@@ -2,6 +2,7 @@
  "hatalar": {},
  "linkler": {
   "000b242caf6f8ca3": 1797276483.7285743,
+  "000d21c98d3f54f0": 1797569372.2091575,
   "0010823809ca30a5": 1797387731.8061848,
   "0028f645973ccbff": 1796975448.2838454,
   "004c6506631166ff": 1797215476.1842074,
@@ -1054,6 +1055,7 @@
   "711419f14faeba87": 1797432727.0161722,
   "7128c47a01168310": 1796758806.4395752,
   "713cc47339f9862a": 1796395787.6884155,
+  "71650448b3fb6a81": 1797569373.9209318,
   "7262e264c26af880": 1796845491.1553557,
   "726b9103e82ebdcc": 1796744371.9269936,
   "7291720edaf12dc8": 1797391056.4066396,
@@ -1689,6 +1691,7 @@
   "b73d2e46d2701343": 1796654852.0374064,
   "b74d2bab91eeaaa1": 1796989050.6749687,
   "b7584b7d1f69e08e": 1796892647.640667,
+  "b7669b617c27d8fd": 1797569368.355771,
   "b79300b785feda42": 1796835056.494326,
   "b79ca4430f62fedc": 1797097001.2550414,
   "b8217570a4f207c7": 1797543652.1044686,
@@ -1887,6 +1890,7 @@
   "cebb425227808924": 1797547057.7326226,
   "cec885ae58acc1b9": 1797000742.921058,
   "ced8cfa915b6d536": 1797044978.7768238,
+  "cee127c5792a88f6": 1797569378.3493924,
   "cf012b494dc8def3": 1796899642.0793312,
   "cf22333d33e7443a": 1797276566.9207911,
   "cf5fa85941b2fc42": 1797000783.412389,
@@ -2033,6 +2037,7 @@
   "df85d9e1b0fb4262": 1796982783.8043208,
   "dfc522e168f1cc34": 1796820065.0900016,
   "dfe1f7980169d491": 1796770929.3877716,
+  "dff2e6259c4974ca": 1797569376.5120265,
   "e02ececaab081cee": 1797448659.6344545,
   "e0aa9297e17f5b14": 1797536587.2657382,
   "e11130c53ce24285": 1797439365.1011937,
@@ -2361,30 +2366,6 @@
   "ffdaae1256107a6f": 1796421265.4638746
  },
  "yayinlanan_basliklar": [
-  {
-   "baslik": "Danganronpa 2×2'nin Serbest Zaman Etkinlikleri ve Island Mode Detayları Açıklandı",
-   "kaynak_baslik": "Danganronpa 2×2 details Free Time Events, Island Mode",
-   "kelimeler": [
-    "chunsoft",
-    "danganronpa",
-    "details",
-    "developer",
-    "events",
-    "free",
-    "gemdrops",
-    "information",
-    "island",
-    "mode",
-    "publisher",
-    "released",
-    "screenshots",
-    "spike",
-    "time"
-   ],
-   "oyun": "danganronpa 2×2",
-   "ozet": "Danganronpa 2×2'ye yeni Serbest Zaman Etkinlikleri ekleniyor. Ana oyun sonrasında açılan Island Mode ise Monokuma'nın okul gezisine karışmadığı bir senaryo sunuyor.",
-   "zaman": 1797309566.9773002
-  },
   {
    "baslik": "Tim Sweeney, Görevden Alınmasını İsteyen Dilekçeye Tepki Gösterdi",
    "kaynak_baslik": "Tim Sweeney hits out at petition demanding he be removed as Epic Games CEO",
