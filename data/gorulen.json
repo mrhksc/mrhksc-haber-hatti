@@ -488,6 +488,7 @@
   "343fd44ef84cc197": 1797633410.2071965,
   "34411ca6810de5ea": 1797612035.6207702,
   "344252bfb92ff8de": 1796729819.657444,
+  "345d8160823a5a54": 1797731247.7362974,
   "34635e22da15766a": 1796876237.606291,
   "34ad1e3b07ebf8c0": 1797460690.1229942,
   "34dd8867fa4d3438": 1797594080.108889,
@@ -2367,54 +2368,6 @@
   "ffd64513a3d214a0": 1797173318.0881474
  },
  "yayinlanan_basliklar": [
-  {
-   "baslik": "The Blood of Dawnwalker Yapımcısı: Karanlığa Fazla Dalmamak Çok Önemli",
-   "kaynak_baslik": "Blood of Dawnwalker director says it's crucial \"to not go too much into the darkness\"",
-   "kelimeler": [
-    "balance",
-    "between",
-    "blood",
-    "crucial",
-    "darkness",
-    "dawnwalker",
-    "director",
-    "find",
-    "here",
-    "key",
-    "much",
-    "not",
-    "says",
-    "success",
-    "too"
-   ],
-   "oyun": "the blood of dawnwalker",
-   "ozet": "The Witcher 3'ün yönetmeni Konrad Tomaszkiewicz, The Blood of Dawnwalker'ın vampir oyunları lanetini kırdığını düşünüyor. Ona göre başarının anahtarı korku ile oyuncu deneyimi arasında denge kurmak.",
-   "zaman": 1797471356.1344306
-  },
-  {
-   "baslik": "Adam Scott, Star Wars: Starfighter'da Droid İçin Seslendirme Yapacak",
-   "kaynak_baslik": "Adam Scott Lands Voice Over Role for Droid in Star Wars: Starfighter",
-   "kelimeler": [
-    "actor",
-    "adam",
-    "beloved",
-    "comedy",
-    "droid",
-    "gosling",
-    "join",
-    "lands",
-    "role",
-    "ryan",
-    "scott",
-    "star",
-    "starfighter",
-    "voice",
-    "wars"
-   ],
-   "oyun": "star wars: starfighter",
-   "ozet": "Komedi oyuncusu Adam Scott, Star Wars: Starfighter'da bir droid karakterine ses verecek. Ryan Gosling de oyunda yer alacak.",
-   "zaman": 1797471372.9972532
-  },
   {
    "baslik": "Trails in the Sky the 3rd ve Trails from Zero İçin Tam Remake Geliyor",
    "kaynak_baslik": "The Legend of Heroes: Trails in the Sky the 3rd and The Legend of Heroes: Trails from Zero remakes announced",
@@ -5937,6 +5890,46 @@
    "oyun": "bioware",
    "ozet": "The Witcher 4 yönetmeni Sebastian Kalemba, BioWare'in kapanmasını kişisel ve sektörel bir kayıp olarak değerlendirdi. BioWare'in RPG tasarımındaki etkisi de vurgulandı.",
    "zaman": 1797723018.3171465
+  },
+  {
+   "baslik": "Sony, 2027'de PS Direct'i Yenileyecek; Bazı Ön Siparişler İptal Edildi",
+   "kaynak_baslik": "Sony Preparing 'Enhanced Shopping Experience' in 2027 as Many Pre-Orders Get Cancelled",
+   "kelimeler": [
+    "2027",
+    "among",
+    "arcade",
+    "been",
+    "box",
+    "but",
+    "cancelled",
+    "collector",
+    "delayed",
+    "direct",
+    "enhanced",
+    "experience",
+    "flexstrike",
+    "god",
+    "laufey",
+    "launch",
+    "many",
+    "orders",
+    "perpetually",
+    "pre",
+    "preparing",
+    "process",
+    "ps5",
+    "says",
+    "seemingly",
+    "several",
+    "shopping",
+    "sony",
+    "stick",
+    "them",
+    "war"
+   ],
+   "oyun": "ps direct",
+   "ozet": "Sony, 2027'de PS Direct'te \"geliştirilmiş bir alışveriş deneyimi\" sunacağını açıkladı. Bu hazırlık sırasında God of War Laufey Collector's Box ve FlexStrike ön siparişleri iptal edilmiş görünüyor.",
+   "zaman": 1797731254.3148375
   }
  ]
 }
