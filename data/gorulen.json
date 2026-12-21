@@ -667,6 +667,7 @@
   "4763c008b9f06d91": 1796919439.7948456,
   "47beb88d60f2d86e": 1797429527.824462,
   "47d0182806a53cf3": 1796982726.1854222,
+  "47d8ceb1a33b9b9d": 1797847141.6170027,
   "481a252b2617a957": 1797598424.1405091,
   "481f572a8fbd532c": 1796967724.296195,
   "483bb6124c7ec9fb": 1796659925.7868123,
@@ -1176,6 +1177,7 @@
   "7eb730d7dd29c20d": 1796649768.7467153,
   "7ed4497bbe802e6d": 1796850791.7366872,
   "7ee286005819a529": 1797383734.7776768,
+  "7f04fee8d4a8e280": 1797847132.887799,
   "7f4aae216d475566": 1797044973.0513556,
   "7fce20eae26412e5": 1796869739.30586,
   "7fd3217a888ca36e": 1797761249.974311,
@@ -1627,7 +1629,6 @@
   "af2abf9bfe075412": 1796733907.5661185,
   "af2c5a98ab0c3b06": 1796664894.7103424,
   "af48edb342f97d70": 1797432785.6539216,
-  "af682dcba312ace2": 1796635983.9499295,
   "af911d5975ded255": 1797555405.6206086,
   "af9a105e8fa3aec7": 1796784480.9219654,
   "afc1607e1d218c16": 1796688130.420834,
@@ -2200,7 +2201,6 @@
   "ef8731ed132ae236": 1797045068.2112865,
   "ef89e379be87b6b8": 1797270035.3149192,
   "efbc1ab8977b3a9a": 1797051645.3404844,
-  "efc341e23c5c74c8": 1796635975.3107338,
   "efd9642d57abc6a3": 1796850840.6605368,
   "efe1188a01ce4698": 1796664859.6335607,
   "efed078ef4944b7e": 1796993977.0494254,
@@ -2269,6 +2269,7 @@
   "f69531cf016798b1": 1797032356.563184,
   "f6a0ae0247847053": 1797522158.020434,
   "f6bb60e3eba69337": 1797484761.5404196,
+  "f70635132910a036": 1797847134.9543686,
   "f716fb640c530cd6": 1797435768.697609,
   "f72526a0a8a172a3": 1796820071.603265,
   "f7282a9240a8cf10": 1796876213.6622982,
@@ -2370,35 +2371,6 @@
   "ffd64513a3d214a0": 1797173318.0881474
  },
  "yayinlanan_basliklar": [
-  {
-   "baslik": "Guild Wars 3'ün Dördüncü ve Son Oynanabilir Irkı Vahti Olarak Açıklandı",
-   "kaynak_baslik": "Guild Wars 3's fourth and final playable species has been revealed, and it's an entirely new addition to the series",
-   "kelimeler": [
-    "addition",
-    "been",
-    "build",
-    "coming",
-    "entirely",
-    "final",
-    "fourth",
-    "guild",
-    "launch",
-    "mmo",
-    "pick",
-    "playable",
-    "read",
-    "revealed",
-    "series",
-    "species",
-    "started",
-    "steam",
-    "upcoming",
-    "wars"
-   ],
-   "oyun": "guild wars 3",
-   "ozet": "ArenaNet, Guild Wars 3'ün lansmanda sunulacak dördüncü ve son oynanabilir ırkı Vahti'yi bir YouTube videosuyla duyurdu. Vahti, Orr'daki büyülü ruhların soyundan geliyor.",
-   "zaman": 1797587315.7850206
-  },
   {
    "baslik": "Dispatch'in Sansürsüz Sürümü Gelecek Yıl Switch 1 ve Switch 2'ye Geliyor",
    "kaynak_baslik": "Dispatch Is Going Fully Uncensored On Switch 1 & 2 In An Upcoming Update",
@@ -4722,6 +4694,35 @@
    "oyun": "hyrule warriors: age of calamity",
    "ozet": "Hyrule Warriors: Age of Calamity Definitive Edition'ın Switch 2 sürümünün kutu tasarımı ortaya çıktı. Oyun, Game-Key Card olarak satılacak ve 27 Şubat 2027'de çıkacak.",
    "zaman": 1797827656.0845397
+  },
+  {
+   "baslik": "Hakim: Tüketiciler Sony'den Gümrük Vergisi İadesi Talep Edemez, Dava Reddedildi",
+   "kaynak_baslik": "Judge says consumers aren't owed US tariff refunds, dismissing lawsuit and ruling in Sony's favour",
+   "kelimeler": [
+    "against",
+    "aren",
+    "brought",
+    "consumers",
+    "dismissing",
+    "favour",
+    "government",
+    "judge",
+    "lawsuit",
+    "owed",
+    "pass",
+    "read",
+    "received",
+    "refunds",
+    "requesting",
+    "ruling",
+    "says",
+    "sony",
+    "tariff",
+    "won"
+   ],
+   "oyun": "sony playstation",
+   "ozet": "Kaliforniya'daki bir federal hakim, Sony'ye karşı açılan ve gümrük vergisi iadelerinin tüketicilere aktarılmasını isteyen davayı reddetti. Davacılara itirazlarını düzeltmeleri için 45 gün süre tanındı.",
+   "zaman": 1797847147.4270911
   }
  ]
 }
