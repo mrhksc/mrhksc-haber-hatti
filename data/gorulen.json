@@ -773,6 +773,7 @@
   "53fe7a0d5ff30966": 1796729820.3183,
   "541b4f8fe85a991e": 1797525890.9249425,
   "548d7ff311f728dc": 1797454092.5207832,
+  "549907af30a2306c": 1797820556.073309,
   "549fa68f90dc0dba": 1796883847.1132462,
   "54d1db516c3a556d": 1797000796.9537761,
   "54e4b735fdd71e45": 1797383807.6330469,
@@ -2370,29 +2371,6 @@
   "ffd64513a3d214a0": 1797173318.0881474
  },
  "yayinlanan_basliklar": [
-  {
-   "baslik": "Ever After Again Switch 2 Sürümü Alıyor, 28 Ocak 2027'de Çıkacak",
-   "kaynak_baslik": "Ever After Again: A Stories Adventure adds Switch 2 version, launches January 28, 2027",
-   "kelimeler": [
-    "2027",
-    "action",
-    "adds",
-    "adventure",
-    "again",
-    "ever",
-    "january",
-    "launches",
-    "path",
-    "rpg",
-    "sequel",
-    "stories",
-    "switch",
-    "version"
-   ],
-   "oyun": "ever after again",
-   "ozet": "Stories: The Path of Destinies'in devamı olan aksiyon RPG Ever After Again, Nintendo Switch 2 sürümüyle birlikte 28 Ocak 2027'de çıkacak.",
-   "zaman": 1797558878.0600908
-  },
   {
    "baslik": "Injustice 3 İçin Ocak 2027'de Yeni Bir Yayın Yapılacak",
    "kaynak_baslik": "Injustice 3 \"First Broadcast\" Teased For January 2027",
@@ -4774,6 +4752,49 @@
    "oyun": "team buddies, alundra",
    "ozet": "Team Buddies ve Alundra, Steam'de duyuru yapılmadan ve orijinal geliştiricilere atıf verilmeden listelendi. Oyuncular, yapay zekâ ile üretildiği şüphesi taşıyan bu sürümleri eleştiriyor.",
    "zaman": 1797816438.7622724
+  },
+  {
+   "baslik": "Pragmata Yapımcısı: Bu Oyunun Ötesine Geçme İhtimali Var",
+   "kaynak_baslik": "Pragmata Producer Says There's Definitely A Chance To Go Beyond One Game",
+   "kelimeler": [
+    "again",
+    "beyond",
+    "capcom",
+    "chance",
+    "chimed",
+    "copies",
+    "definitely",
+    "discussion",
+    "everyone",
+    "future",
+    "game",
+    "high",
+    "imagine",
+    "led",
+    "likelihood",
+    "million",
+    "naoto",
+    "officially",
+    "once",
+    "one",
+    "oyama",
+    "pragmata",
+    "previously",
+    "producer",
+    "saying",
+    "says",
+    "sequel",
+    "sold",
+    "suggested",
+    "than",
+    "there",
+    "three",
+    "want",
+    "worldwide"
+   ],
+   "oyun": "pragmata",
+   "ozet": "Pragmata'nın dünya genelinde üç milyon kopyayı aşan satışının ardından yapımcı Naoto Oyama, serinin tek oyunla sınırlı kalmayabileceğini söyledi.",
+   "zaman": 1797820559.6665626
   }
  ]
 }
