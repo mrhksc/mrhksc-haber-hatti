@@ -21,6 +21,7 @@
   "01b3a89da0ebf284": 1797077654.132168,
   "01b3bc873e9e630f": 1796828332.7283447,
   "01d2724d6fbf0e86": 1796988996.6192157,
+  "01d6efc8a61a88db": 1798009248.2144628,
   "01f4bce612c5b273": 1797398207.944823,
   "01f964f97ba21acd": 1797448634.278415,
   "01fe502b29eb447a": 1797460707.2765944,
@@ -224,7 +225,6 @@
   "1773d132e2f0042c": 1797598448.2122726,
   "17844ebdc91ac217": 1797691139.0785472,
   "17870af9f69fd3af": 1797000763.8445652,
-  "17c08893f41843ef": 1796796925.6898744,
   "1831c61988ba7fe2": 1797972365.0132062,
   "1872d3fa05e6e2c0": 1797295780.6390998,
   "18774c6cea3a4736": 1797868254.4156933,
@@ -1162,6 +1162,7 @@
   "80a08515d4e818d9": 1797529122.1800394,
   "80cdb9e654122f37": 1797338079.6868384,
   "80da4d988241ef61": 1796953072.6075807,
+  "81010e17c17dcc22": 1798009238.1797554,
   "81139616523b8e85": 1797965602.0872674,
   "816832ca7929f55e": 1796828301.5139017,
   "819fbed549d3123d": 1796876220.3739562,
@@ -5233,6 +5234,27 @@
    "oyun": "hollow knight: silksong",
    "ozet": "Team Cherry, Hollow Knight: Silksong'un ikinci genişleme paketi Steelslayer'ın fragmanını yayınladı. 2027 yılında tüm oyunculara ücretsiz sunulacak.",
    "zaman": 1798005042.7708967
+  },
+  {
+   "baslik": "PlatinumGames, Project G.G. Geliştirmesini Askıya Aldı",
+   "kaynak_baslik": "PlatinumGames suspends development on Project G.G.",
+   "kelimeler": [
+    "2020",
+    "announced",
+    "development",
+    "directed",
+    "february",
+    "game",
+    "hero",
+    "originally",
+    "platinumgames",
+    "project",
+    "suspended",
+    "suspends"
+   ],
+   "oyun": "project g.g.",
+   "ozet": "PlatinumGames, Şubat 2020'de duyurulan kahramanlık oyunu Project G.G.'nin geliştirmesini durdurduğunu açıkladı. Oyun, başlangıçta bir yönetmen tarafından yönetiliyordu.",
+   "zaman": 1798009247.4638786
   }
  ]
 }
