@@ -1098,6 +1098,7 @@
   "7f04fee8d4a8e280": 1797847132.887799,
   "7f38ba1c59da1722": 1797941850.1452494,
   "7f4aae216d475566": 1797044973.0513556,
+  "7f4f130972d370e1": 1798141515.7404459,
   "7f7753507b396b26": 1798111350.0215333,
   "7f779b076acf7faa": 1797958312.7351327,
   "7fb4609d1c63429c": 1798127511.5290585,
@@ -1287,6 +1288,7 @@
   "9516c004b0d16e6f": 1797373029.5958436,
   "952c048137c3a302": 1797291060.7756016,
   "95957516a65de91a": 1797987675.9468644,
+  "95ba57cbd9cdf2df": 1798141504.54347,
   "95ebe8699c4fd6ea": 1797032379.1224978,
   "95f4878f2217d4e7": 1797152421.8036056,
   "961d774e8e12f725": 1797619727.8737578,
@@ -1416,6 +1418,7 @@
   "a38591e3131271d9": 1798127424.166265,
   "a3a1122f087ff283": 1797162602.1413043,
   "a3afaa675912470e": 1797012280.7581773,
+  "a3fbd21897b99c07": 1798141500.195629,
   "a40cabad01b88d3d": 1797550448.8006763,
   "a4134e2d23b93b94": 1797615533.6997144,
   "a41bba3db955804c": 1797602081.2780252,
@@ -2231,129 +2234,6 @@
   "ffd64513a3d214a0": 1797173318.0881474
  },
  "yayinlanan_basliklar": [
-  {
-   "baslik": "Pocketpair: Palworld Hayranları Yeni Bir Oyun İsteyecek Kadar İçerik Bekliyor",
-   "kaynak_baslik": "\"Palworld fans want so much more content that they just want a new game at this point,\" lead says",
-   "kelimeler": [
-    "content",
-    "fans",
-    "game",
-    "going",
-    "lead",
-    "much",
-    "not",
-    "palworld",
-    "point",
-    "says",
-    "something",
-    "they",
-    "want"
-   ],
-   "oyun": "palworld",
-   "ozet": "Pocketpair'in iletişim ve yayın sorumlusu John Buckley, Palworld için planlar olduğunu ancak içeriğin yatay genişletileceğini söyledi. Stüdyo, yeni bir oyun fikrini de değerlendiriyor.",
-   "zaman": 1797879046.995463
-  },
-  {
-   "baslik": "Portal'ın Tasarımcısı Kim Swift, Larkspur Interactive Stüdyosunu Kurdu",
-   "kaynak_baslik": "After being laid off by Xbox in 2024, Portal designer Kim Swift has founded a new studio",
-   "kelimeler": [
-    "2024",
-    "announce",
-    "being",
-    "debut",
-    "designer",
-    "founded",
-    "interactive",
-    "kim",
-    "laid",
-    "larkspur",
-    "next",
-    "off",
-    "portal",
-    "studio",
-    "swift",
-    "title",
-    "xbox",
-    "year"
-   ],
-   "oyun": "larkspur interactive",
-   "ozet": "Portal'ın tasarımcısı Kim Swift, Xbox'taki işten çıkarmanın ardından Larkspur Interactive adlı yeni bir stüdyo kurduğunu duyurdu. Stüdyonun ilk oyunu 2027'de tanıtılacak.",
-   "zaman": 1797879080.2684994
-  },
-  {
-   "baslik": "Dune: Awakening'e 2027'de Yoldaşlar Geliyor",
-   "kaynak_baslik": "Oh, so THIS is how Dune: Awakening will lure me back in 2027: It's adding companions",
-   "kelimeler": [
-    "2027",
-    "adding",
-    "all",
-    "allies",
-    "awakening",
-    "back",
-    "companions",
-    "dune",
-    "hear",
-    "level",
-    "lure",
-    "need",
-    "powerful",
-    "recruit",
-    "them"
-   ],
-   "oyun": "dune: awakening",
-   "ozet": "Funcom, Dune: Awakening'e 2027 başında gelecek yoldaş sistemini duyurdu. Yoldaşlar tek oyunculu ve çok oyunculu modlarda olacak, üs işlerinde de çalışabilecek.",
-   "zaman": 1797879093.620202
-  },
-  {
-   "baslik": "KOTOR Remake Yönetmeni: Geliştirme Süreci Bir Ömür Gibi Geliyor",
-   "kaynak_baslik": "Quote of the Day from Star Wars: KOTOR director: Game dev \"takes forever, it feels like eternity\"",
-   "kelimeler": [
-    "day",
-    "dev",
-    "director",
-    "eternity",
-    "feels",
-    "forever",
-    "game",
-    "kotor",
-    "like",
-    "matter",
-    "quote",
-    "short",
-    "span",
-    "star",
-    "takes",
-    "time",
-    "wars"
-   ],
-   "oyun": "star wars: kotor remake",
-   "ozet": "KOTOR remake'in yönetmeni Uroš Banješević, kapalı kapılar ardındaki geliştirme sürecinin topluluk geri bildirimi olmadan çok uzun hissettirdiğini söyledi.",
-   "zaman": 1797879104.1577406
-  },
-  {
-   "baslik": "Pocketpair, Palworld Dışında Yeni Oyunlar Üzerinde Çalışmak İstiyor",
-   "kaynak_baslik": "After Palworld 1.0, Pocketpair faces a new task: not being \"a company that's only doing Palworld\"",
-   "kelimeler": [
-    "2026",
-    "being",
-    "but",
-    "company",
-    "continue",
-    "decide",
-    "doing",
-    "faces",
-    "not",
-    "only",
-    "palworld",
-    "pocketpair",
-    "review",
-    "task",
-    "year"
-   ],
-   "oyun": "palworld",
-   "ozet": "Palworld 1.0'ın ardından Pocketpair, Palworld'ün yoğun talebiyle yeni oyun fikirleri arasında denge kurmaya çalışıyor. Yönetici John Buckley, stüdyonun yalnızca Palworld yapan bir firma olmak istemediğini söyledi.",
-   "zaman": 1797879113.7360039
-  },
   {
    "baslik": "Lacy, Yapay Zekâ Yardımıyla Satranç Maçı Kazanınca Chess.com'dan Yasaklandı",
    "kaynak_baslik": "Lacy banned from Chess.com after Jynxzi catches him OpenAI’s SkyDive to cheat",
@@ -5031,6 +4911,29 @@
    "oyun": "pokemon winds and waves",
    "ozet": "Pokémon Winds and Waves'in yüzlerce yeni Pokémon ve yenilikçi savaş sistemiyle serinin 10. neslinin başlangıcı olabileceği belirtiliyor.",
    "zaman": 1798138077.042287
+  },
+  {
+   "baslik": "Rockstar Yöneticisinin GTA 6'daki Favori Ayrıntısı: Köpek Dışkısı",
+   "kaynak_baslik": "Of all the GTA 6 details, throwing dog poop at NPCs is one Rockstar boss Rob Nelson's favorites",
+   "kelimeler": [
+    "all",
+    "boss",
+    "details",
+    "dog",
+    "favorites",
+    "gta",
+    "nelson",
+    "npcs",
+    "one",
+    "poop",
+    "rob",
+    "rockstar",
+    "thing",
+    "throwing"
+   ],
+   "oyun": "grand theft auto vi",
+   "ozet": "Rockstar North eş stüdyo başkanı Rob Nelson, GTA 6'daki en sevdiği küçük ayrıntının NPC'lere köpek dışkısı fırlatmak olduğunu söyledi.",
+   "zaman": 1798141511.0671537
   }
  ]
 }
