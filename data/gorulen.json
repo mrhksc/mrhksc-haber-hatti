@@ -328,6 +328,7 @@
   "26d1359dd0b2bc57": 1798077696.5725093,
   "26dfdba033b01255": 1797871770.6418076,
   "26f53869c84fe1f2": 1797938196.105446,
+  "26fc5c9eeafad27d": 1798197368.7963688,
   "274f90285dc96868": 1797979269.1792386,
   "276703ba99224334": 1797864887.7911897,
   "27698d32516423cc": 1797536506.2298548,
@@ -749,6 +750,7 @@
   "5b2d0383cbf50950": 1798186296.1306133,
   "5b3c616574304bc2": 1797006955.869886,
   "5b5201cc4876d458": 1797612029.000179,
+  "5b5d449d15305eac": 1798197380.050281,
   "5b75d826fdd81243": 1797682106.6230047,
   "5b80f0ca6e49485f": 1797926919.5431433,
   "5b9b93f6a234fb40": 1797051635.502005,
@@ -1607,6 +1609,7 @@
   "c33be1feee60ddfb": 1797012279.1148047,
   "c35fc910072dc245": 1797864855.8130095,
   "c38a95ea4a240dc0": 1797338038.292327,
+  "c3ba7f9ac3734ac7": 1798197381.8961303,
   "c3ba9785acd5bfd8": 1798048014.8874817,
   "c3ca5f9ae3a9ba67": 1797000738.138822,
   "c3f84ccde678cac2": 1797868272.2066133,
@@ -4666,6 +4669,27 @@
    "oyun": "final fantasy vii revelation",
    "ozet": "Oyuncuların fazla müdahaleci bulduğu MAI için Final Fantasy VII Revelation, yardım sıklığını ve gösterilen bilgi miktarını ayarlama seçenekleri sunacak.",
    "zaman": 1798152317.4647756
+  },
+  {
+   "baslik": "Harry Potter Dizisinin İlk Sezonu İncelendi",
+   "kaynak_baslik": "Harry Potter season 1 review: \"Already a deeper adaptation, even if it's currently missing the magic of the movies\"",
+   "kelimeler": [
+    "adaptation",
+    "already",
+    "currently",
+    "deeper",
+    "even",
+    "harry",
+    "magic",
+    "missing",
+    "movies",
+    "potter",
+    "review",
+    "season"
+   ],
+   "oyun": "harry potter",
+   "ozet": "HBO'nun Harry Potter dizisinin ilk iki bölümü incelendi. Genç oyuncular beğenilirken yetişkin kadro ve filmlerle benzerlik eleştirildi.",
+   "zaman": 1798197374.564665
   }
  ]
 }
