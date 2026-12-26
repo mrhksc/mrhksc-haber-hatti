@@ -977,6 +977,7 @@
   "8071e1f8e0b25356": 1797555387.3119366,
   "8080ab825177c868": 1797442628.4100158,
   "80a08515d4e818d9": 1797529122.1800394,
+  "80ab7f55d101ca4e": 1798306446.1143725,
   "80cdb9e654122f37": 1797338079.6868384,
   "81010e17c17dcc22": 1798009238.1797554,
   "81139616523b8e85": 1797965602.0872674,
@@ -1280,6 +1281,7 @@
   "a7ac9ddf0052e264": 1797391087.5669882,
   "a7df148548a5378b": 1797806817.5684571,
   "a7e187f39a0c6773": 1797263807.253101,
+  "a80e6f0ba568ec6e": 1798306440.8843083,
   "a8107bcb0894a67a": 1798040997.5889645,
   "a8277762c8dd029d": 1797868260.0886207,
   "a84f8e9b542fdf26": 1797994321.3965435,
@@ -1511,6 +1513,7 @@
   "c7ba8a2f806b391f": 1797882391.102092,
   "c7cfed348854a9a3": 1797519030.0663674,
   "c7d159ecd332a81a": 1797391076.0374537,
+  "c7d48086a4d6e638": 1798306456.9827635,
   "c7d8d831574688c3": 1797504292.038112,
   "c7dd1251062cc68d": 1797946764.498195,
   "c7ee2efb59edfff6": 1797204618.4109862,
@@ -3168,6 +3171,34 @@
    "oyun": "grand theft auto vi",
    "ozet": "Amerikan Acil Hekimleri Koleji, GTA 6'daki hastane sahnelerinde şiddetin yasaklanmasını Rockstar'dan talep etti. Örgüt, üyelerinin gerçek hayatta şiddet tehdidiyle karşılaştığını belirtiyor.",
    "zaman": 1798301214.0363433
+  },
+  {
+   "baslik": "Geliştiriciler GTA 6'yı Yapay Zekâya Karşı Bir Kanıt Olarak Görüyor",
+   "kaynak_baslik": "Why GTA 6 is the ultimate argument against AI, according to devs: \"Can only be made by humans\"",
+   "kelimeler": [
+    "according",
+    "against",
+    "argument",
+    "auto",
+    "developers",
+    "devs",
+    "examine",
+    "game",
+    "games",
+    "grand",
+    "gta",
+    "humans",
+    "impact",
+    "long",
+    "made",
+    "only",
+    "term",
+    "theft",
+    "ultimate"
+   ],
+   "oyun": "grand theft auto vi",
+   "ozet": "16 oyun geliştiricisi, GTA 6'nın insan emeğiyle ve uzun süreli bir ekip çalışmasıyla yapılmasının önemine dikkat çekti.",
+   "zaman": 1798306450.972752
   }
  ]
 }
