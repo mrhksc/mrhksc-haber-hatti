@@ -1,7 +1,6 @@
 {
  "hatalar": {},
  "linkler": {
-  "000d21c98d3f54f0": 1797569372.2091575,
   "007f296150a7a693": 1797728000.8834355,
   "00938e4c3da065e6": 1798651296.8993118,
   "0108dfe20c0cf923": 1797626263.307159,
@@ -678,7 +677,6 @@
   "70dedb9538a34673": 1798455305.5648627,
   "71179a69794a8a9e": 1798480171.7945817,
   "713c2882eb62e0b2": 1798397157.320587,
-  "71650448b3fb6a81": 1797569373.9209318,
   "7166493c72272c94": 1797785912.21318,
   "7172a39042360c62": 1798297825.727685,
   "719bf8282786b37b": 1798292754.6652591,
@@ -1075,7 +1073,6 @@
   "b72cd9249a7a07f2": 1798647824.572487,
   "b73126a9bfb4edb2": 1798229480.4153166,
   "b758303b2f078334": 1797608470.144059,
-  "b7669b617c27d8fd": 1797569368.355771,
   "b768363549bbd47a": 1797686388.1395495,
   "b7784f405241563c": 1797861724.9634726,
   "b779ebb563ae68d9": 1798640958.4055748,
@@ -1201,7 +1198,6 @@
   "ce3f414f2f9d8918": 1798055302.2842052,
   "ce6745bb26f01b52": 1797792525.233198,
   "ced74cf9fa1ce4d0": 1798573975.5074382,
-  "cee127c5792a88f6": 1797569378.3493924,
   "cee9487d68a406a7": 1797696455.7246094,
   "cf03bc2cfc63f961": 1797598397.8157115,
   "cf186acf3177275f": 1797792489.567147,
@@ -1306,7 +1302,6 @@
   "df20181dcf2bbbcc": 1797594113.7771618,
   "df693e95da5682ba": 1798389535.540271,
   "df9ee97826b862b3": 1798462698.8947155,
-  "dff2e6259c4974ca": 1797569376.5120265,
   "e0052291728ca1b3": 1798148342.982594,
   "e0093be119fe67fa": 1798317441.9114208,
   "e03cdb6427c7be0f": 1797785874.8095045,
@@ -1499,32 +1494,6 @@
   "fff7739352c9a48e": 1798483934.650967
  },
  "yayinlanan_basliklar": [
-  {
-   "baslik": "Oyuncu George Anthony Richardson, Rockstar'a GTA 6'daki Boobie Karakteri Nedeniyle Dava Açtı",
-   "kaynak_baslik": "Actor Sues Rockstar Games, Alleges Dev Used His Likeness for GTA 6 Character Boobie",
-   "kelimeler": [
-    "actor",
-    "alleges",
-    "alleging",
-    "anthony",
-    "boobie",
-    "character",
-    "dev",
-    "developer",
-    "games",
-    "george",
-    "gta",
-    "likeness",
-    "richardson",
-    "rockstar",
-    "sued",
-    "sues",
-    "used"
-   ],
-   "oyun": "grand theft auto vi",
-   "ozet": "Aktör George Anthony Richardson, Rockstar Games'in GTA 6'daki Boobie karakterinde kendi benzerliğini izinsiz kullandığını iddia ederek dava açtı.",
-   "zaman": 1798517007.111338
-  },
   {
    "baslik": "Final Fantasy Tactics: The Ivalice Chronicles'a 2027'de Yeni İçerik Geliyor",
    "kaynak_baslik": "Final Fantasy Tactics: Ivalice Chronicles Team To Unveil New Content In 2027",
