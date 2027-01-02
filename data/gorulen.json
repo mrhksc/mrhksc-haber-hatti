@@ -514,6 +514,7 @@
   "5f13b5ad4d2f40a8": 1798051958.7042162,
   "5f149d3cbbacd09f": 1798130923.882408,
   "5f21ad7bf762b066": 1798732157.9921756,
+  "5f57ab3a8d60a7e8": 1798900648.3944664,
   "5f906cc8eb9df7ed": 1798546819.4774818,
   "5fb3e86e1e9dc7b7": 1797882413.1392663,
   "5ff8f8083898f1cf": 1798665398.29618,
@@ -669,6 +670,7 @@
   "7d378e66ba6cae5d": 1798317414.973209,
   "7d47f6411e2010ce": 1798483913.0407977,
   "7d59e1362ecfd6f1": 1798665403.5350876,
+  "7da68ae29f4523a4": 1798900653.5687797,
   "7de05a51febd2874": 1797965596.1351874,
   "7e0d7d89fa86baa9": 1798665399.8752992,
   "7e408802d1c12b1f": 1798024656.7230115,
@@ -1988,6 +1990,27 @@
    "oyun": "xbox",
    "ozet": "Xbox CEO'su Asha Sharma, yapay zekânın oyun sektöründe yaygınlaşmasını değerlendirdi. Sharma, değişimin zor olacağını ama daha fazla iyi oyun çıkabileceğini söyledi.",
    "zaman": 1798897583.0769749
+  },
+  {
+   "baslik": "Kojima: OD Bu Yıl Kritik Bir Aşamaya Girecek",
+   "kaynak_baslik": "Hideo Kojima's mysterious horror game OD \"will enter a crucial phase\" this year",
+   "kelimeler": [
+    "crucial",
+    "enter",
+    "game",
+    "hideo",
+    "horror",
+    "kojima",
+    "little",
+    "mysterious",
+    "phase",
+    "recording",
+    "still",
+    "year"
+   ],
+   "oyun": "od",
+   "ozet": "Hideo Kojima, korku oyunu OD'nin kayıtlarının neredeyse bittiğini ve 2027'de oyunun gerçek donanımda birleştirilmeye başlanacağını açıkladı.",
+   "zaman": 1798900661.347949
   }
  ]
 }
